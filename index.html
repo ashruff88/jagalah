@@ -16,16 +16,25 @@
     --bg:#FAF6F3; --card:#FFFFFF; --text:#2A2421; --muted:#7A6E68; --line:#EDE4DF;
     --red:#DC2626; --red-soft:#FDECEC; --amber:#A16207; --amber-soft:#FEF6D8; --green:#15803D; --green-soft:#E8F6EC;
     --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+    --header:#B4532A; --hover:#F3EEEA; --track:#F1E7E1; color-scheme:light;
   }
+  :root[data-theme="dark"]{--brand:#D06A3A; --brand-2:#E59A70; --brand-soft:#3A2418; --slate:#7FA7A7;
+    --bg:#151110; --card:#211C19; --text:#F2EBE6; --muted:#A8998F; --line:#342C28;
+    --red:#F87171; --red-soft:#3A1D1C; --amber:#FBBF24; --amber-soft:#372B12; --green:#4ADE80; --green-soft:#15301E;
+    --shadow:0 1px 2px rgba(0,0,0,.5); --header:#7E3818; --hover:#2B2420; --track:#2E2622; color-scheme:dark;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--brand:#D06A3A; --brand-2:#E59A70; --brand-soft:#3A2418; --slate:#7FA7A7;
+    --bg:#151110; --card:#211C19; --text:#F2EBE6; --muted:#A8998F; --line:#342C28;
+    --red:#F87171; --red-soft:#3A1D1C; --amber:#FBBF24; --amber-soft:#372B12; --green:#4ADE80; --green-soft:#15301E;
+    --shadow:0 1px 2px rgba(0,0,0,.5); --header:#7E3818; --hover:#2B2420; --track:#2E2622; color-scheme:dark;} }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px}
+  header{position:sticky;top:0;z-index:5;background:var(--header);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px}
   .brandrow{display:flex;align-items:center;gap:12px}
   .logo{width:42px;height:42px;flex:none}
   header h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px}
   header p{margin:2px 0 0;font-size:13px;opacity:.85}
   main{max-width:720px;margin:0 auto;padding:16px 14px 110px}
-  nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   nav button{flex:1;background:none;border:0;color:var(--muted);font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
   nav button svg{width:23px;height:23px}
   nav button.active{color:var(--brand);font-weight:600}
@@ -53,7 +62,7 @@
   .sheet label.card .ic{color:var(--brand);width:18px;height:18px;margin-right:2px}
   .stat-cat .ic{color:var(--brand);width:18px;height:18px;margin-right:4px}
   .pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
-  .pill.red{background:var(--red-soft);color:var(--red)} .pill.amber{background:var(--amber-soft);color:var(--amber)} .pill.green{background:var(--green-soft);color:var(--green)} .pill.grey{background:#F3EEEA;color:var(--muted)}
+  .pill.red{background:var(--red-soft);color:var(--red)} .pill.amber{background:var(--amber-soft);color:var(--amber)} .pill.green{background:var(--green-soft);color:var(--green)} .pill.grey{background:var(--hover);color:var(--muted)}
   .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;background:var(--brand);color:#fff}
   .btn.small{padding:6px 11px;font-size:13px}
   .btn.ghost{background:var(--brand-soft);color:var(--brand)}
@@ -61,21 +70,21 @@
   .btn.block{width:100%}
   .empty{text-align:center;color:var(--muted);padding:26px 10px}
   .empty .big{font-size:36px}
-  .search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;margin-bottom:12px}
+  .search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px;margin-bottom:12px}
   .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
-  .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
   .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
   .amount{font-weight:650;white-space:nowrap}
   .month{font-size:13px;font-weight:600;color:var(--muted);margin:16px 4px 8px;display:flex;justify-content:space-between}
   /* sheet */
   .backdrop{position:fixed;inset:0;background:rgba(30,20,15,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}
   .backdrop.open{display:flex}
-  .sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));animation:up .2s ease}
+  .sheet{background:var(--card);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));animation:up .2s ease}
   @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
   .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 10px}
   .sheet h3{margin:4px 0 14px;font-size:18px}
   label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
-  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--text)}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--text)}
   textarea{min-height:70px;resize:vertical}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .actions{display:flex;gap:10px;margin-top:18px}
@@ -86,6 +95,48 @@
   .detail dt{font-size:12px;color:var(--muted);margin-top:10px}
   .detail dd{margin:2px 0 0}
   .stat.desk{display:none}
+  .stats.four{grid-template-columns:repeat(2,1fr)}
+  .stats.four .stat b{font-size:19px}
+  .grid2{display:grid;gap:12px;margin-top:14px;align-items:start}
+  .grid2 > .card{margin:0}
+  .card h4{margin:0 0 2px;font-size:15.5px}
+  .card .cap{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+  .bars{display:flex;align-items:stretch;gap:4px;height:170px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+  .bar-track{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+  .bar{width:72%;max-width:32px;min-height:2px;background:var(--brand);border-radius:5px 5px 2px 2px}
+  .bar.now{background:var(--brand-2)} .bar.fc{background:var(--slate)} .bar.fc.now{background:var(--slate);opacity:.75}
+  .bar-val{font-size:10px;color:var(--muted);height:14px;white-space:nowrap}
+  .bar-lbl{font-size:10.5px;color:var(--muted);margin-top:5px}
+  .hbar{height:7px;background:var(--track);border-radius:4px;margin-top:5px}
+  .hbar > div{height:7px;background:var(--brand);border-radius:4px}
+  .donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .donut{width:150px;height:150px;flex:none;transform:rotate(-90deg)}
+  .donut text{transform:rotate(90deg);transform-origin:21px 21px;text-anchor:middle;fill:var(--text)}
+  .dn-total{font-size:6.5px;font-weight:700} .dn-sub{font-size:3.4px;fill:var(--muted)!important}
+  .legend{flex:1;min-width:190px}
+  .legend .row{gap:8px;margin:7px 0;font-size:14px}
+  .sw{width:10px;height:10px;border-radius:3px;flex:none}
+  .pct{width:36px;text-align:right}
+  .drv{display:flex;gap:10px;font-size:13.5px;padding:7px 0;border-top:1px solid var(--line)}
+  .drv:first-of-type{border-top:0}
+  .drv .grow{flex:1;min-width:0}
+  .stat b{white-space:nowrap}
+  .seg{display:inline-flex;background:var(--hover);border-radius:10px;padding:3px;margin-bottom:12px}
+  .seg button{border:0;background:none;padding:7px 14px;border-radius:8px;font-size:13.5px;color:var(--muted);cursor:pointer;font-weight:600}
+  .seg button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+  .checklist{margin-top:4px}
+  .checklist .checkrow{margin-top:8px;font-weight:400}
+  .cl-item{display:flex;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+  .cl-item .ic{width:17px;height:17px}
+  .cl-item.done .ic{color:var(--green)} .cl-item.miss{color:var(--muted)} .cl-item.miss .ic{color:var(--muted)}
+  a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .btn.wa{background:#1FA855;color:#fff}
+  .contact-btns{display:flex;gap:6px;flex:none}
+  .contact-btns a{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+  .contact-btns a.wa{background:#E4F6EA;color:#1FA855}
+  .note{font-size:13px;background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:10px 12px;margin-top:10px}
+  .linkbtn{background:none;border:0;color:var(--brand);font-weight:600;cursor:pointer;padding:0;font-size:inherit}
   .cols > div > h2:first-child{margin-top:22px}
   .pick{margin:0 0 8px;font-weight:500;color:var(--text);cursor:pointer;padding:11px 14px}
   .pick input{width:20px;height:20px;flex:none}
@@ -94,7 +145,7 @@
   .iconbtn:hover{background:var(--brand-soft);color:var(--brand)}
   .checkrow{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--text);margin-top:14px;cursor:pointer}
   .checkrow input{width:18px;height:18px}
-  .sticky-actions{position:sticky;bottom:-18px;background:#fff;padding:12px 0 4px;margin-top:10px}
+  .sticky-actions{position:sticky;bottom:-18px;background:var(--card);padding:12px 0 4px;margin-top:10px}
   .sheet h2{margin-top:18px}
   .nav-add{display:none}
   @media (min-width: 900px){
@@ -103,7 +154,7 @@
     nav button{flex:none;flex-direction:row;gap:12px;font-size:14.5px;padding:11px 14px;border-radius:10px}
     nav button svg{width:21px;height:21px}
     nav button.active{background:var(--brand-soft)}
-    nav button:hover:not(.active){background:#F3EEEA}
+    nav button:hover:not(.active){background:var(--hover)}
     nav .nav-add{display:block;order:-1;background:var(--brand);color:#fff;font-weight:600;justify-content:center;margin-bottom:14px;font-size:15px}
     nav .nav-add:hover{background:#9C4522!important}
     .fab{display:none!important}
@@ -112,6 +163,11 @@
     .stat{padding:18px;text-align:left}
     .stat b{font-size:28px}
     .stat.desk{display:block}
+    .stats.four{grid-template-columns:repeat(4,1fr)}
+    .stats.four .stat b{font-size:26px}
+    .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .grid2 .wide{grid-column:1/-1}
+    .bars{height:200px;gap:8px}
     .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
     .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:10px}
     .list > .card{margin:0}
@@ -151,6 +207,7 @@
   <button data-tab="items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Items</button>
   <button data-tab="logs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 11h8M8 15h8M8 7h5"/></svg>History</button>
   <button class="nav-add" onclick="quickAdd()" aria-label="Add">+ Add</button>
+  <button data-tab="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Insights</button>
   <button data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>More</button>
 </nav>
 
@@ -187,6 +244,14 @@ const ICONS = {
   sheet:'<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M3.5 14.5h17M9.5 9v11.5"/>',
   trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   pencil:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  chat:'<path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-3-5.5"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  hourglass:'<path d="M6 3h12M6 21h12M7 3v3a5 5 0 0 0 10 0V3M7 21v-3a5 5 0 0 1 10 0v3"/>',
+  door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><path d="M15 12h.01"/>',
+  checkbox:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+  square:'<rect x="4" y="4" width="16" height="16" rx="3"/>',
   sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>'
 };
 const ic = (name, cls='ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]||ICONS.wrench}</svg>`;
@@ -199,30 +264,32 @@ const LOG_TYPES = ['Service','Repair','Replacement','Inspection','Cleaning','Ins
 
 // Typical Malaysian-home maintenance suggestions: [title, category, every N months]
 const PRESETS = [
-  ['Air-cond general service','Air-cond',6],
-  ['Air-cond chemical wash','Air-cond',12],
-  ['Water filter cartridge change','Water filter',6],
-  ['Outdoor master filter backwash','Water filter',3],
-  ['Water tank cleaning','Plumbing',24],
-  ['Water heater check','Plumbing',12],
-  ['Gutter & roof drain cleaning','Roof & gutter',6],
-  ['Roof inspection (leaks, tiles)','Roof & gutter',12],
-  ['Autogate motor service','Gate & security',12],
-  ['Termite inspection','Pest control',12],
-  ['Pest control treatment','Pest control',6],
-  ['Fire extinguisher check','Safety',12],
-  ['Smoke detector battery','Safety',12],
-  ['Washing machine drum clean','Appliance',1],
-  ['Fridge coil & seal clean','Appliance',6],
-  ['Kitchen hood filter clean','Appliance',3],
-  ['ELCB / trip switch test','Electrical',6],
-  ['Ceiling fan clean','Electrical',3],
+  ['Air-cond general service','Air-cond',6,['Clean filters','Clean coil and blower','Check refrigerant pressure','Flush drain pipe','Test cooling and remote']],
+  ['Air-cond chemical wash','Air-cond',12,['Dismantle and chemical-wash indoor unit','Wash outdoor condenser','Check gas level']],
+  ['Water filter cartridge change','Water filter',6,['Replace cartridge(s)','Check for leaks','Note cartridge model for next time']],
+  ['Outdoor master filter backwash','Water filter',3,['Backwash','Rinse','Check pressure gauge']],
+  ['Water tank cleaning','Plumbing',24,['Drain tank','Scrub and remove sediment','Check float valve','Check tank cover']],
+  ['Water heater check','Plumbing',12,['Test safety valve','Check for leaks and rust','Check ELCB trips correctly']],
+  ['Gutter & roof drain cleaning','Roof & gutter',6,['Clear leaves from gutters','Flush downpipes','Check for sagging joints']],
+  ['Roof inspection (leaks, tiles)','Roof & gutter',12,['Check cracked or shifted tiles','Check ceiling for water stains','Check flashing']],
+  ['Autogate motor service','Gate & security',12,['Grease arm and hinges','Check gate alignment','Test remotes and battery backup']],
+  ['Termite inspection','Pest control',12,['Kitchen cabinets','Door frames','Store room','Roof space']],
+  ['Pest control treatment','Pest control',6,['Kitchen','Bathrooms','Drains','Store room']],
+  ['Fire extinguisher check','Safety',12,['Pressure gauge in green','Pin and seal intact','Check expiry date']],
+  ['Smoke detector battery','Safety',12,['Replace battery','Press test button']],
+  ['Washing machine drum clean','Appliance',1,['Run drum-clean cycle','Clean detergent drawer','Wipe door seal']],
+  ['Fridge coil & seal clean','Appliance',6,['Vacuum rear coils','Wipe door seals','Clear drain hole']],
+  ['Kitchen hood filter clean','Appliance',3,['Soak and degrease filters','Wipe hood surface']],
+  ['ELCB / trip switch test','Electrical',6,['Press ELCB test button','Check it resets properly']],
+  ['Ceiling fan clean','Electrical',3,['Wipe blades','Check for wobble']],
   ['Grass cutting','Garden & outdoor',1],
   ['Exterior repaint','Painting & walls',60]
 ];
+const LIFESPAN = {'Air-cond':10,'Plumbing':15,'Water filter':10,'Electrical':15,'Appliance':10,'Roof & gutter':25,'Garden & outdoor':8,'Gate & security':10,'Pest control':5,'Safety':5,'Painting & walls':7,'Furniture':10,'Other':10};
+const CHART_COLORS = ['#B4532A','#3F7F7F','#E08A5C','#D9A441','#7D9C8C','#8C5A3C','#C97B63','#6A7FA8'];
 
 let db = load();
-function blank(){ return {items:[], tasks:[], logs:[], templates:[], hiddenPresets:[], settings:{currency:'RM', dueSoonDays:14, homeName:''}}; }
+function blank(){ return {items:[], tasks:[], logs:[], templates:[], hiddenPresets:[], vendors:[], settings:{currency:'RM', dueSoonDays:14, homeName:'', theme:'auto'}}; }
 function load(){
   try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && d.items) return Object.assign(blank(), d, {settings:Object.assign(blank().settings, d.settings||{})}); }catch(e){}
   return blank();
@@ -244,6 +311,7 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-$
 function addMonths(s, n){ const d=parse(s); const day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+Number(n)); const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(); d.setDate(Math.min(day,last)); return iso(d); }
 const daysBetween = (a,b) => Math.round((parse(b)-parse(a))/86400000);
 const fmtDate = s => s ? parse(s).toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'}) : '—';
+const moneyShort = n => `${db.settings.currency} ${Math.round(Number(n||0)).toLocaleString('en-MY')}`;
 const money = n => `${db.settings.currency} ${Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 const itemById = id => db.items.find(i=>i.id===id);
 const taskById = id => db.tasks.find(t=>t.id===id);
@@ -288,7 +356,7 @@ $('#fab').onclick = () => {
 function render(){
   $('#headerSub').textContent = db.settings.homeName || 'Your home’s service book';
   $('#fab').style.display = tab==='more' ? 'none' : '';
-  ({home:renderHome, tasks:renderTasks, items:renderItems, logs:renderLogs, more:renderMore})[tab]();
+  ({home:renderHome, tasks:renderTasks, items:renderItems, logs:renderLogs, insights:renderInsights, more:renderMore})[tab]();
 }
 
 /* ================= Views ================= */
@@ -317,6 +385,61 @@ function catBars(logs){
   return rows.map(([c,v])=>`<div style="margin:8px 0"><div class="row"><span class="grow stat-cat">${catIcon(c)} ${esc(c)}</span><span class="amount">${money(v)}</span></div>
     <div style="height:6px;background:var(--brand-soft);border-radius:4px;margin-top:5px"><div style="height:6px;width:${v/max*100}%;background:var(--brand);border-radius:4px"></div></div></div>`).join('');
 }
+const lines = s => String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const compact = n => n>=10000 ? Math.round(n/1000)+'k' : n>=1000 ? (n/1000).toFixed(1).replace('.0','')+'k' : String(Math.round(n));
+function monthKeys(startISO, n){ const out=[]; const d=parse(startISO.slice(0,7)+'-01'); for(let i=0;i<n;i++){ out.push(iso(d).slice(0,7)); d.setMonth(d.getMonth()+1);} return out; }
+const monthName = (k, opt={month:'short'}) => parse(k+'-01').toLocaleDateString('en-MY', opt);
+function barChart(rows){
+  const max = Math.max(1, ...rows.map(r=>r.value));
+  return `<div class="bars">${rows.map(r=>`<div class="bar-col" title="${esc(r.title||'')}"><span class="bar-val">${r.value?compact(r.value):''}</span><div class="bar-track"><div class="bar ${r.cls||''}" style="height:${r.value/max*100}%"></div></div><span class="bar-lbl">${esc(r.label)}</span></div>`).join('')}</div>`;
+}
+function donut(rows){
+  const total = rows.reduce((s,r)=>s+r.value,0); let acc = 0;
+  const segs = rows.map(r=>{ const pct = r.value/total*100; const c = `<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${r.color}" stroke-width="6" stroke-dasharray="${pct} ${100-pct}" stroke-dashoffset="${-acc}"/>`; acc += pct; return c; }).join('');
+  return `<div class="donut-wrap"><svg viewBox="0 0 42 42" class="donut"><circle r="15.9155" cx="21" cy="21" fill="none" style="stroke:var(--track)" stroke-width="6"/>${segs}<text x="21" y="21.5" class="dn-total">${compact(total)}</text><text x="21" y="26.5" class="dn-sub">${esc(db.settings.currency)}</text></svg>
+    <div class="legend">${rows.map(r=>`<div class="row"><span class="sw" style="background:${r.color}"></span><span class="grow">${esc(r.label)}</span><span class="amount">${money(r.value)}</span><span class="sub pct">${Math.round(r.value/total*100)}%</span></div>`).join('')}</div></div>`;
+}
+function logCategory(l){ return itemById(l.itemId)?.category || taskById(l.taskId)?.category || l.category || 'Other'; }
+function estCost(t){
+  if(Number(t.estCost)>0) return Number(t.estCost);
+  const byDate = (a,b)=>a.date.localeCompare(b.date);
+  let ls = db.logs.filter(l=>l.taskId===t.id && Number(l.cost)>0).sort(byDate);
+  if(!ls.length) ls = db.logs.filter(l=>l.title.toLowerCase()===t.title.toLowerCase() && Number(l.cost)>0).sort(byDate);
+  return ls.length ? Number(ls[ls.length-1].cost) : null;
+}
+function forecast(n=12){
+  const keys = monthKeys(todayISO(), n), per = Object.fromEntries(keys.map(k=>[k,0])), drivers = [], missing = [];
+  const end = keys[keys.length-1];
+  db.tasks.forEach(t=>{
+    const est = estCost(t); let d = nextDue(t); if(d < todayISO()) d = todayISO(); let count = 0;
+    while(d.slice(0,7) <= end){ const k = d.slice(0,7); if(k in per){ per[k] += est||0; count++; } d = addMonths(d, t.every); }
+    if(!count) return;
+    if(est==null) missing.push(t); else drivers.push({t, est, count, total:est*count});
+  });
+  drivers.sort((a,b)=>b.total-a.total);
+  return {keys, per, drivers, missing, total:Object.values(per).reduce((a,b)=>a+b,0)};
+}
+/* vendors */
+const vendorById = id => (db.vendors||[]).find(v=>v.id===id);
+const vendorByName = n => n ? (db.vendors||[]).find(v=>v.name.toLowerCase()===String(n).trim().toLowerCase()) : null;
+function waNum(phone){ let d = String(phone||'').replace(/\D/g,''); if(d.startsWith('0')) d = '6'+d; return d; }
+function contactBtns(v, msg){
+  if(!v || !v.phone) return '';
+  const wa = `https://wa.me/${waNum(v.phone)}${msg?'?text='+encodeURIComponent(msg):''}`;
+  return `<span class="contact-btns" onclick="event.stopPropagation()"><a class="wa" href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${ic('chat')}</a><a href="tel:${esc(v.phone.replace(/\s/g,''))}" aria-label="Call">${ic('phone')}</a></span>`;
+}
+/* lifespan */
+function lifeInfo(i){
+  if(!i.installDate) return null;
+  const age = daysBetween(i.installDate, todayISO())/365.25, life = Number(i.lifespan)||0;
+  if(!life) return {age};
+  const remain = life - age;
+  if(remain <= 0) return {age, life, remain, cls:'red', label:'Due for replacement'};
+  if(remain <= 1) return {age, life, remain, cls:'amber', label:'Replace within a year'};
+  return {age, life, remain};
+}
+const lifePill = i => { const L = lifeInfo(i); return L && L.cls ? `<span class="pill ${L.cls}">${L.label}</span>` : ''; };
+const yrs = n => n < 1 ? `${Math.max(1,Math.round(n*12))} mo` : `${n.toFixed(n<10?1:0).replace('.0','')} yrs`;
 function sortedTasks(){ return [...db.tasks].sort((a,b)=> nextDue(a).localeCompare(nextDue(b))); }
 
 function renderHome(){
@@ -331,7 +454,7 @@ function renderHome(){
   let h = `<div class="stats">
     <div class="stat red"><b>${overdue.length}</b><span>Due now</span></div>
     <div class="stat amber"><b>${soon.length}</b><span>Due soon</span></div>
-    <div class="stat"><b style="font-size:16px;line-height:30px">${money(spent)}</b><span>Spent ${year}</span></div>
+    <div class="stat"><b style="font-size:17px;line-height:30px">${moneyShort(spent)}</b><span>Spent ${year}</span></div>
     <div class="stat desk"><b>${db.items.length}</b><span>Items tracked</span></div></div>`;
 
   if(!db.items.length && !db.tasks.length && !db.logs.length){
@@ -347,6 +470,8 @@ function renderHome(){
   if(upcoming.length) left += `<h2>Coming up</h2>` + L(upcoming.map(taskRow));
   let right = '';
   if(warranties.length) right += `<h2>Warranty ending</h2>` + L(warranties.map(i=>`<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div><div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">Ends ${fmtDate(i.warrantyUntil)}</div></div>${warrantyPill(i)}</div>`));
+  const ageing = db.items.filter(i=>lifeInfo(i)?.cls);
+  if(ageing.length) right = `<h2>Replacement watch</h2>` + L(ageing.map(i=>{ const Li=lifeInfo(i); return `<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div><div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">${yrs(Li.age)} old · expected ~${Li.life} yrs</div></div><span class="pill ${Li.cls}">${Li.label}</span></div>`; })) + right;
   right += `<h2>Recent work</h2>` + (recent.length ? L(recent.map(logRow)) : `<div class="card empty">No work logged yet.</div>`);
   const yearLogs = db.logs.filter(l=>l.date?.startsWith(year));
   if(yearLogs.some(l=>Number(l.cost)>0)) right += `<h2>${year} by category</h2><div class="card">${catBars(yearLogs)}</div>`;
@@ -371,13 +496,18 @@ function renderTasks(){
   $('#view').innerHTML = h;
 }
 
+let itemGroup = 'all';
+function itemRow(i){
+  const tasks = db.tasks.filter(t=>t.itemId===i.id);
+  const worst = tasks.map(status).sort((a,b)=>a.days-b.days)[0];
+  const pill = worst && worst.key!=='ok' ? `<span class="pill ${worst.cls}">${worst.label}</span>` : (lifePill(i) || warrantyPill(i));
+  return `<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div>
+    <div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">${esc(itemGroup==='room' ? i.category : (i.room||i.category))}${i.brand?' · '+esc(i.brand):''}</div></div>${pill}</div>`;
+}
 function renderItems(){
   const cats = ['All', ...new Set(db.items.map(i=>i.category))];
-  const q = itemQuery.toLowerCase();
-  const list = db.items.filter(i => (itemFilter==='All'||i.category===itemFilter) &&
-    (!q || [i.name,i.room,i.brand,i.model].join(' ').toLowerCase().includes(q)))
-    .sort((a,b)=>a.name.localeCompare(b.name));
-  let h = `<input class="search" placeholder="Search items, rooms, brands…" value="${esc(itemQuery)}" oninput="itemQuery=this.value;renderItemsList()">`;
+  let h = `<div class="seg"><button class="${itemGroup==='all'?'on':''}" onclick="itemGroup='all';renderItems()">All items</button><button class="${itemGroup==='room'?'on':''}" onclick="itemGroup='room';renderItems()">By room</button></div>
+    <input class="search" placeholder="Search items, rooms, brands…" value="${esc(itemQuery)}" oninput="itemQuery=this.value;renderItemsList()">`;
   if(cats.length>2) h += `<div class="chips">${cats.map(c=>`<button class="chip ${c===itemFilter?'on':''}" onclick="itemFilter='${esc(c)}';renderItems()">${c==='All'?'All':catIcon(c)+' '+esc(c)}</button>`).join('')}</div>`;
   h += `<div id="itemsList" class="list"></div>`;
   $('#view').innerHTML = h; renderItemsList();
@@ -386,13 +516,13 @@ function renderItemsList(){
   const q = itemQuery.toLowerCase();
   const list = db.items.filter(i => (itemFilter==='All'||i.category===itemFilter) &&
     (!q || [i.name,i.room,i.brand,i.model].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
-  $('#itemsList').innerHTML = list.length ? list.map(i=>{
-    const tasks = db.tasks.filter(t=>t.itemId===i.id);
-    const worst = tasks.map(status).sort((a,b)=>a.days-b.days)[0];
-    return `<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div>
-      <div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">${esc(i.room||i.category)}${i.brand?' · '+esc(i.brand):''}</div></div>
-      ${worst && worst.key!=='ok' ? `<span class="pill ${worst.cls}">${worst.label}</span>` : warrantyPill(i)}</div>`;
-  }).join('') : `<div class="card empty"><div class="big">${ic('toolbox','ic xl')}</div><p>${db.items.length?'No matching items.':'No items yet. Add your air-conds, water heater, autogate and so on.'}</p>${db.items.length?'':'<button class="btn" onclick="itemForm()">Add item</button>'}</div>`;
+  if(!list.length){ $('#itemsList').innerHTML = `<div class="card empty"><div class="big">${ic('toolbox','ic xl')}</div><p>${db.items.length?'No matching items.':'No items yet. Add your air-conds, water heater, autogate and so on.'}</p>${db.items.length?'':'<button class="btn" onclick="itemForm()">Add item</button>'}</div>`; return; }
+  if(itemGroup==='room'){
+    const groups = {};
+    list.forEach(i=>{ const r = i.room?.trim() || 'No room set'; (groups[r] = groups[r] || []).push(i); });
+    const rooms = Object.keys(groups).sort((a,b)=> a==='No room set' ? 1 : b==='No room set' ? -1 : a.localeCompare(b));
+    $('#itemsList').innerHTML = rooms.map(r=>`<div class="month"><span>${ic('door')} ${esc(r)}</span><span>${groups[r].length} item${groups[r].length>1?'s':''}</span></div>${groups[r].map(itemRow).join('')}`).join('');
+  } else $('#itemsList').innerHTML = list.map(itemRow).join('');
 }
 
 function renderLogs(){
@@ -415,22 +545,67 @@ function renderLogList(){
   $('#logList').innerHTML = h;
 }
 
+let catRange = 'year';
+function renderInsights(){
+  if(!db.logs.length && !db.tasks.length){
+    $('#view').innerHTML = `<div class="card empty"><div class="big">${ic('chart','ic xl')}</div><p>Charts appear once you log work with costs or add recurring tasks.</p><button class="btn" onclick="presetPicker()">Pick common tasks</button></div>`; return;
+  }
+  const last12 = monthKeys(addMonths(todayISO().slice(0,7)+'-01', -11), 12), curKey = todayISO().slice(0,7);
+  const spentBy = Object.fromEntries(last12.map(k=>[k,0]));
+  let count12 = 0;
+  db.logs.forEach(l=>{ const k = l.date?.slice(0,7); if(k in spentBy){ spentBy[k] += Number(l.cost||0); count12++; } });
+  const spent12 = Object.values(spentBy).reduce((a,b)=>a+b,0);
+  const fc = forecast();
+  const range = (keys) => `${monthName(keys[0],{month:'short',year:'numeric'})} – ${monthName(keys[keys.length-1],{month:'short',year:'numeric'})}`;
+
+  let h = `<div class="stats four">
+    <div class="stat"><b>${moneyShort(spent12)}</b><span>Spent, last 12 months</span></div>
+    <div class="stat"><b>${moneyShort(fc.total)}</b><span>Forecast, next 12 months</span></div>
+    <div class="stat"><b>${moneyShort(fc.total/12)}</b><span>Set aside per month</span></div>
+    <div class="stat"><b>${count12}</b><span>Jobs logged, 12 months</span></div></div><div class="grid2">`;
+
+  h += `<div class="card"><h4>Monthly spending</h4><div class="cap">${range(last12)}</div>
+    ${barChart(last12.map(k=>({label:monthName(k), value:spentBy[k], cls:k===curKey?'now':'', title:`${monthName(k,{month:'long',year:'numeric'})}: ${money(spentBy[k])}`})))}</div>`;
+
+  h += `<div class="card"><h4>Cost forecast</h4><div class="cap">${range(fc.keys)} · based on each task's schedule and last cost</div>
+    ${barChart(fc.keys.map(k=>({label:monthName(k), value:fc.per[k], cls:'fc', title:`${monthName(k,{month:'long',year:'numeric'})}: ${money(fc.per[k])}`})))}
+    ${fc.drivers.length?`<div style="margin-top:12px">${fc.drivers.slice(0,5).map(d=>`<div class="drv"><span class="grow">${esc(d.t.title)}<div class="sub">${d.count}× at ${money(d.est)}</div></span><span class="amount">${money(d.total)}</span></div>`).join('')}</div>`:''}
+    ${fc.missing.length?`<div class="note">${fc.missing.length} task${fc.missing.length>1?'s have':' has'} no cost yet, so ${fc.missing.length>1?"they're":"it's"} not counted: ${fc.missing.slice(0,4).map(t=>`<button class="linkbtn" onclick="taskForm('${t.id}')">${esc(t.title)}</button>`).join(', ')}${fc.missing.length>4?'…':''}. Tap one to add an estimated cost.</div>`:''}</div>`;
+
+  const itemCosts = db.items.map(i=>({i, v:db.logs.filter(l=>l.itemId===i.id).reduce((s,l)=>s+Number(l.cost||0),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,8);
+  const imax = Math.max(1, ...itemCosts.map(x=>x.v));
+  h += `<div class="card"><h4>Cost per item</h4><div class="cap">All-time maintenance spending on each item</div>
+    ${itemCosts.length ? itemCosts.map(({i,v})=>{ const pct = Number(i.price)>0 ? Math.round(v/Number(i.price)*100) : null;
+      return `<div style="margin:10px 0;cursor:pointer" onclick="itemDetail('${i.id}')"><div class="row"><span class="grow stat-cat">${catIcon(i.category)} ${esc(i.name)}</span><span class="amount">${money(v)}</span></div>
+      <div class="hbar"><div style="width:${v/imax*100}%"></div></div>
+      ${pct!=null?`<div class="sub" style="margin-top:3px;${pct>=50?'color:var(--amber);font-weight:600':''}">${pct}% of price paid${pct>=50?' · worth comparing with replacing':''}</div>`:''}</div>`; }).join('')
+    : '<div class="sub">Link your logged work to items to see which ones cost the most.</div>'}</div>`;
+
+  const yr = String(new Date().getFullYear());
+  const catLogs = db.logs.filter(l=> catRange==='all' || l.date?.startsWith(yr));
+  const byCat = {}; catLogs.forEach(l=>{ const c = logCategory(l); byCat[c] = (byCat[c]||0) + Number(l.cost||0); });
+  let rows = Object.entries(byCat).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  if(rows.length > 7){ const rest = rows.slice(6).reduce((s,[,v])=>s+v,0); rows = [...rows.slice(0,6), ['Others', rest]]; }
+  h += `<div class="card"><h4>Spending by category</h4><div class="cap">Where the money goes</div>
+    <div class="seg"><button class="${catRange==='year'?'on':''}" onclick="catRange='year';renderInsights()">${yr}</button><button class="${catRange==='all'?'on':''}" onclick="catRange='all';renderInsights()">All time</button></div>
+    ${rows.length ? donut(rows.map(([c,v],k)=>({label:c, value:v, color:CHART_COLORS[k%CHART_COLORS.length]}))) : '<div class="sub">No costs logged for this period.</div>'}</div>`;
+  $('#view').innerHTML = h + `</div>`;
+}
+
 function renderMore(){
-  const total = db.logs.reduce((s,l)=>s+Number(l.cost||0),0);
-  const byCat = {};
-  db.logs.forEach(l=>{ const c = itemById(l.itemId)?.category || l.category || 'Other'; byCat[c]=(byCat[c]||0)+Number(l.cost||0); });
-  const catRows = Object.entries(byCat).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
-  const max = Math.max(1, ...catRows.map(r=>r[1]));
   $('#view').innerHTML = `
-    <h2>Spending by category (all time)</h2>
-    <div class="card">${catRows.length ? catRows.map(([c,v])=>`<div style="margin:8px 0"><div class="row"><span class="grow stat-cat">${catIcon(c)} ${esc(c)}</span><span class="amount">${money(v)}</span></div>
-      <div style="height:6px;background:var(--brand-soft);border-radius:4px;margin-top:5px"><div style="height:6px;width:${v/max*100}%;background:var(--brand);border-radius:4px"></div></div></div>`).join('') + `<div class="row" style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b class="grow">Total</b><b>${money(total)}</b></div>` : '<div class="sub">No costs logged yet.</div>'}</div>
     <h2>Settings</h2>
     <div class="card">
       <label style="margin-top:0">Home name (shown at top)</label><input id="sHome" value="${esc(db.settings.homeName)}" placeholder="e.g. Rumah Bangi">
       <div class="two"><div><label>Currency</label><input id="sCur" value="${esc(db.settings.currency)}"></div>
       <div><label>"Due soon" window (days)</label><input id="sSoon" type="number" min="1" value="${db.settings.dueSoonDays}"></div></div>
+      <label>Appearance</label>
+      <div class="seg" style="margin:0">${['auto','light','dark'].map(m=>`<button class="${(db.settings.theme||'auto')===m?'on':''}" onclick="setTheme('${m}')">${m==='auto'?'Match phone':m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div>
       <button class="btn block" style="margin-top:14px" onclick="saveSettings()">Save settings</button>
+    </div>
+    <h2>Contacts</h2>
+    <div class="card menu">
+      <button onclick="vendorsList()"><span class="icon">${ic('users')}</span><span class="grow">Vendors and technicians<div class="sub">${(db.vendors||[]).length} saved · WhatsApp or call in one tap</div></span></button>
     </div>
     <h2>Reminders</h2>
     <div class="card menu">
@@ -461,6 +636,7 @@ function quickAdd(){
     <button onclick="logForm()"><span class="icon">${ic('pencil')}</span><span class="grow">Log work done<div class="sub">Service, repair, replacement…</div></span></button>
     <button onclick="taskForm()"><span class="icon">${ic('calcheck')}</span><span class="grow">Recurring task<div class="sub">e.g. Air-cond service every 6 months</div></span></button>
     <button onclick="itemForm()"><span class="icon">${ic('toolbox')}</span><span class="grow">Item / appliance<div class="sub">Something you maintain</div></span></button>
+    <button onclick="vendorForm()"><span class="icon">${ic('users')}</span><span class="grow">Vendor / technician<div class="sub">Save a contact to WhatsApp later</div></span></button>
     <button onclick="presetPicker()"><span class="icon">${ic('sparkle')}</span><span class="grow">Common tasks<div class="sub">Quick-start checklist</div></span></button></div>`);
 }
 
@@ -468,18 +644,20 @@ function itemForm(id){
   const i = itemById(id) || {category:'Air-cond'};
   openSheet(`<h3>${id?'Edit':'New'} item</h3>
     <label>Name *</label><input id="fName" value="${esc(i.name)}" placeholder="e.g. Master bedroom air-cond">
-    <div class="two"><div><label>Category</label><select id="fCat">${catOptions(i.category)}</select></div>
+    <div class="two"><div><label>Category</label><select id="fCat" onchange="if(!$('#fLife').dataset.touched) $('#fLife').value=LIFESPAN[this.value]||''">${catOptions(i.category)}</select></div>
     <div><label>Room / location</label><input id="fRoom" value="${esc(i.room)}" placeholder="e.g. Kitchen"></div></div>
     <div class="two"><div><label>Brand</label><input id="fBrand" value="${esc(i.brand)}" placeholder="e.g. Daikin"></div>
     <div><label>Model / serial</label><input id="fModel" value="${esc(i.model)}"></div></div>
     <div class="two"><div><label>Installed / bought</label><input id="fInst" type="date" value="${esc(i.installDate)}"></div>
     <div><label>Warranty until</label><input id="fWar" type="date" value="${esc(i.warrantyUntil)}"></div></div>
-    <label>Price paid</label><input id="fPrice" type="number" step="0.01" inputmode="decimal" value="${esc(i.price)}">
+    <div class="two"><div><label>Price paid</label><input id="fPrice" type="number" step="0.01" inputmode="decimal" value="${esc(i.price)}"></div>
+    <div><label>Expected lifespan (years)</label><input id="fLife" type="number" min="1" step="1" value="${esc(id ? (i.lifespan||'') : (LIFESPAN[i.category]||''))}" oninput="this.dataset.touched=1"></div></div>
+    <div class="hint">Lifespan is pre-filled with a typical figure. With an install date, Jagalah warns you a year before it's due for replacement.</div>
     <label>Notes</label><textarea id="fNotes" placeholder="Filter size, technician contact, receipt location…">${esc(i.notes)}</textarea>
     <div class="actions">${id?`<button class="btn danger" onclick="deleteItem('${id}')">Delete</button>`:''}<button class="btn" onclick="saveItem('${id||''}')">Save</button></div>`);
 }
 function saveItem(id){
-  const data = {name:val('fName'), category:val('fCat'), room:val('fRoom'), brand:val('fBrand'), model:val('fModel'), installDate:val('fInst'), warrantyUntil:val('fWar'), price:val('fPrice'), notes:val('fNotes')};
+  const data = {name:val('fName'), category:val('fCat'), room:val('fRoom'), brand:val('fBrand'), model:val('fModel'), installDate:val('fInst'), warrantyUntil:val('fWar'), price:val('fPrice'), lifespan:val('fLife'), notes:val('fNotes')};
   if(!data.name) return toast('Please enter a name');
   if(id) Object.assign(itemById(id), data); else db.items.push({id:uid(), ...data});
   save(); closeSheet(); render(); toast('Item saved');
@@ -500,6 +678,7 @@ function itemDetail(id){
     <dl class="detail two">
       ${i.brand||i.model?`<div><dt>Brand / model</dt><dd>${esc([i.brand,i.model].filter(Boolean).join(' · '))}</dd></div>`:''}
       ${i.installDate?`<div><dt>Installed</dt><dd>${fmtDate(i.installDate)}</dd></div>`:''}
+      ${lifeInfo(i)?`<div><dt>Age</dt><dd>${yrs(lifeInfo(i).age)}${lifeInfo(i).life?` of ~${lifeInfo(i).life} yrs`:''} ${lifePill(i)}</dd></div>`:''}
       ${i.warrantyUntil?`<div><dt>Warranty until</dt><dd>${fmtDate(i.warrantyUntil)} ${warrantyPill(i)}</dd></div>`:''}
       ${i.price?`<div><dt>Price paid</dt><dd>${money(i.price)}</dd></div>`:''}
       <div><dt>Maintenance spent</dt><dd>${money(spent)}</dd></div>
@@ -522,16 +701,19 @@ function taskForm(id, itemId){
     <div class="two"><div><label>Last done</label><input id="fLast" type="date" value="${esc(t.lastDone)}"></div>
     <div><label>First due (if never done)</label><input id="fStart" type="date" value="${esc(t.startDate)}"></div></div>
     <div class="hint">Next due is calculated from "last done". Leave it blank if you don't know.</div>
+    <label>Checklist (one step per line)</label><textarea id="fCheck" placeholder="Clean filters&#10;Check gas pressure&#10;Flush drain pipe">${esc((t.checklist||[]).join('\n'))}</textarea>
+    <div class="two"><div><label>Usual vendor</label><select id="fVend"><option value="">— None / DIY —</option>${(db.vendors||[]).map(v=>`<option value="${v.id}" ${v.id===t.vendorId?'selected':''}>${esc(v.name)}</option>`).join('')}</select></div>
+    <div><label>Estimated cost (${esc(db.settings.currency)})</label><input id="fEst" type="number" step="0.01" inputmode="decimal" value="${esc(t.estCost)}" placeholder="Used in forecast"></div></div>
     <label>Notes</label><textarea id="fNotes" placeholder="What to check, parts needed, who to call…">${esc(t.notes)}</textarea>
     ${id?'':`<label class="checkrow"><input type="checkbox" id="fTpl"> Also save as a common task I can reuse</label>`}
     <div class="actions">${id?`<button class="btn danger" onclick="deleteTask('${id}')">Delete</button>`:''}<button class="btn" onclick="saveTask('${id||''}')">Save</button></div>`);
 }
 function saveTask(id){
-  const data = {title:val('fTitle'), itemId:val('fItem'), category:val('fCat'), every:Math.max(1,Number(val('fEvery'))||1), lastDone:val('fLast'), startDate:val('fStart')||todayISO(), notes:val('fNotes')};
+  const data = {title:val('fTitle'), itemId:val('fItem'), category:val('fCat'), every:Math.max(1,Number(val('fEvery'))||1), lastDone:val('fLast'), startDate:val('fStart')||todayISO(), notes:val('fNotes'), checklist:lines($('#fCheck').value), vendorId:val('fVend'), estCost:val('fEst')};
   if(!data.title) return toast('Please enter a task name');
   if(id) Object.assign(taskById(id), data); else db.tasks.push({id:uid(), ...data});
   if($('#fTpl')?.checked && !db.templates.some(x=>x.title.toLowerCase()===data.title.toLowerCase()))
-    db.templates.push({id:uid(), title:data.title, category:(itemById(data.itemId)?.category||data.category), every:data.every, notes:data.notes});
+    db.templates.push({id:uid(), title:data.title, category:(itemById(data.itemId)?.category||data.category), every:data.every, notes:data.notes, checklist:data.checklist});
   save(); closeSheet(); render(); toast('Task saved');
 }
 function deleteTask(id){
@@ -543,7 +725,13 @@ function taskDetail(id){
   const logs = db.logs.filter(l=>l.taskId===id).sort((a,b)=>b.date.localeCompare(a.date));
   openSheet(`<div class="row"><div class="icon">${catIcon(it?.category||t.category)}</div><div class="grow"><h3 style="margin:0">${esc(t.title)}</h3><div class="sub">${esc(it?.name||t.category)} · ${intervalText(t.every)}</div></div><span class="pill ${s.cls}">${s.label}</span></div>
     <dl class="detail two"><div><dt>Next due</dt><dd>${fmtDate(nextDue(t))}</dd></div><div><dt>Last done</dt><dd>${fmtDate(t.lastDone)}</dd></div></dl>
+    ${(()=>{ const v = vendorById(t.vendorId), est = estCost(t);
+      return (v||est!=null) ? `<dl class="detail two">${v?`<div><dt>Usual vendor</dt><dd><a href="#" class="linkbtn" onclick="event.preventDefault();vendorDetail('${v.id}')">${esc(v.name)}</a></dd></div>`:''}${est!=null?`<div><dt>Typical cost</dt><dd>${money(est)}</dd></div>`:''}</dl>` : ''; })()}
+    ${t.checklist?.length?`<dl class="detail"><dt>Checklist</dt><dd>${t.checklist.map(c=>`<div class="cl-item">${ic('square')} ${esc(c)}</div>`).join('')}</dd></dl>`:''}
     ${t.notes?`<dl class="detail"><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(t.notes)}</dd></dl>`:''}
+    ${(()=>{ const v = vendorById(t.vendorId); if(!v?.phone) return '';
+      const msg = `Hi ${v.name}, I'd like to book ${t.title}${it?` (${it.name})`:''}. When are you available?`;
+      return `<div class="actions"><a class="btn wa" href="https://wa.me/${waNum(v.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('chat','ic btn-ic')} Book via WhatsApp</a></div>`; })()}
     <div class="actions"><button class="btn" onclick="logForm(null,{taskId:'${id}'})">${ic('check','ic btn-ic')} Mark done</button><button class="btn ghost" onclick="snooze('${id}')">Snooze 1 week</button></div>
     <div class="actions" style="margin-top:8px"><button class="btn ghost" onclick="taskForm('${id}')">Edit task</button><button class="btn ghost" onclick="exportICS('${id}')">Add to Calendar</button>${it?`<button class="btn ghost" onclick="itemDetail('${it.id}')">Open item</button>`:''}</div>
     <h2>Done before</h2>${logs.length?logs.map(logRow).join(''):'<div class="sub" style="margin:0 4px">Not done yet.</div>'}`);
@@ -559,7 +747,8 @@ function snooze(id){
 function logForm(id, pre={}){
   const l = db.logs.find(x=>x.id===id) || {date:todayISO(), type:'Service', ...pre};
   const t = taskById(l.taskId);
-  if(t && !id){ l.title = l.title || t.title; l.itemId = l.itemId || t.itemId; }
+  if(t && !id){ l.title = l.title || t.title; l.itemId = l.itemId || t.itemId; if(!l.vendor && vendorById(t.vendorId)) l.vendor = vendorById(t.vendorId).name; }
+  const checks = id ? (l.checklist||[]) : (t?.checklist||[]).map(text=>({text, done:false}));
   openSheet(`<h3>${id?'Edit record':t?'Mark done':'Log work done'}</h3>
     <label>What was done *</label><input id="fTitle" value="${esc(l.title)}" placeholder="e.g. Replaced kitchen tap">
     <div class="two"><div><label>Date</label><input id="fDate" type="date" value="${esc(l.date)}"></div>
@@ -567,14 +756,18 @@ function logForm(id, pre={}){
     <label>Item</label><select id="fItem">${itemOptions(l.itemId,'— Whole house / general —')}</select>
     <label>Linked recurring task</label><select id="fTask"><option value="">— None —</option>${sortedTasks().map(x=>`<option value="${x.id}" ${x.id===l.taskId?'selected':''}>${esc(x.title)}</option>`).join('')}</select>
     <div class="hint">Linking a task resets its next due date from this date.</div>
+    ${checks.length?`<label>Checklist</label><div class="checklist">${checks.map((c,k)=>`<label class="checkrow"><input type="checkbox" class="clbox" data-text="${esc(c.text)}" ${c.done?'checked':''}> ${esc(c.text)}</label>`).join('')}</div>`:''}
     <div class="two"><div><label>Cost (${esc(db.settings.currency)})</label><input id="fCost" type="number" step="0.01" inputmode="decimal" value="${esc(l.cost)}"></div>
     <div><label>Done by / vendor</label><input id="fVendor" value="${esc(l.vendor)}" placeholder="DIY / company name" list="vendors"></div></div>
-    <datalist id="vendors">${[...new Set(db.logs.map(x=>x.vendor).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
+    <datalist id="vendors">${[...new Set([...(db.vendors||[]).map(v=>v.name), ...db.logs.map(x=>x.vendor)].filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
     <label>Notes</label><textarea id="fNotes" placeholder="Parts used, warranty on the work, phone number…">${esc(l.notes)}</textarea>
     <div class="actions">${id?`<button class="btn danger" onclick="deleteLog('${id}')">Delete</button>`:''}<button class="btn" onclick="saveLog('${id||''}')">Save</button></div>`);
 }
 function saveLog(id){
   const data = {title:val('fTitle'), date:val('fDate')||todayISO(), type:val('fType'), itemId:val('fItem'), taskId:val('fTask'), cost:val('fCost'), vendor:val('fVendor'), notes:val('fNotes')};
+  data.vendorId = vendorByName(data.vendor)?.id || '';
+  const boxes = [...document.querySelectorAll('#sheet .clbox')];
+  if(boxes.length) data.checklist = boxes.map(b=>({text:b.dataset.text, done:b.checked}));
   if(!data.title) return toast('Please describe what was done');
   if(id) Object.assign(db.logs.find(x=>x.id===id), data); else db.logs.push({id:uid(), ...data});
   if(data.taskId) recalcLastDone(data.taskId);
@@ -593,7 +786,9 @@ function logDetail(id){
   const l = db.logs.find(x=>x.id===id), it = itemById(l.itemId), t = taskById(l.taskId);
   openSheet(`<div class="row"><div class="icon">${catIcon(it?.category||l.category)}</div><div class="grow"><h3 style="margin:0">${esc(l.title)}</h3><div class="sub">${fmtDate(l.date)} · ${esc(l.type)}</div></div>${l.cost?`<div class="amount">${money(l.cost)}</div>`:''}</div>
     <dl class="detail two">${it?`<div><dt>Item</dt><dd>${esc(it.name)}</dd></div>`:''}${t?`<div><dt>Task</dt><dd>${esc(t.title)}</dd></div>`:''}${l.vendor?`<div><dt>Done by</dt><dd>${esc(l.vendor)}</dd></div>`:''}</dl>
+    ${l.checklist?.length?`<dl class="detail"><dt>Checklist (${l.checklist.filter(c=>c.done).length}/${l.checklist.length} done)</dt><dd>${l.checklist.map(c=>`<div class="cl-item ${c.done?'done':'miss'}">${ic(c.done?'checkbox':'square')} ${esc(c.text)}</div>`).join('')}</dd></dl>`:''}
     ${l.notes?`<dl class="detail"><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(l.notes)}</dd></dl>`:''}
+    ${(()=>{ const v = vendorById(l.vendorId) || vendorByName(l.vendor); return v?.phone ? `<div class="row" style="margin-top:12px"><span class="grow sub">Contact ${esc(v.name)}</span>${contactBtns(v)}</div>` : ''; })()}
     <div class="actions"><button class="btn ghost" onclick="logForm('${id}')">Edit</button><button class="btn ghost" onclick="logForm(null,{title:${esc(JSON.stringify(l.title))},itemId:'${l.itemId||''}',taskId:'${l.taskId||''}',type:'${esc(l.type)}',vendor:${esc(JSON.stringify(l.vendor||''))},cost:'${esc(l.cost||'')}'})">Duplicate</button></div>`);
 }
 
@@ -603,12 +798,12 @@ function presetPicker(){
   const hidden = new Set(db.hiddenPresets);
   pickerList = [
     ...db.templates.map(t=>({...t, custom:true})),
-    ...PRESETS.map(([title,category,every],i)=>({title,category,every,builtin:i})).filter(p=>!hidden.has(p.title))
+    ...PRESETS.map(([title,category,every,checklist],i)=>({title,category,every,checklist:checklist||[],builtin:i})).filter(p=>!hidden.has(p.title))
   ];
   const row = (p,i) => { const done = existing.has(p.title.toLowerCase());
     return `<label class="card row pick">
       <input type="checkbox" value="${i}" ${done?'disabled checked':''}>
-      <span class="grow"><span class="pt">${catIcon(p.category)} ${esc(p.title)}</span><div class="sub">${intervalText(p.every)}${done?' · already added':''}</div></span>
+      <span class="grow"><span class="pt">${catIcon(p.category)} ${esc(p.title)}</span><div class="sub">${intervalText(p.every)}${p.checklist?.length?` · ${p.checklist.length}-step checklist`:''}${done?' · already added':''}</div></span>
       <button type="button" class="iconbtn" aria-label="Edit template" onclick="event.preventDefault();templateForm(${p.custom?`'${p.id}'`:`null,${p.builtin}`})">${ic('pencil')}</button></label>`; };
   const mine = pickerList.map((p,i)=>[p,i]).filter(([p])=>p.custom), std = pickerList.map((p,i)=>[p,i]).filter(([p])=>!p.custom);
   openSheet(`<h3>Common maintenance tasks</h3><p class="sub" style="margin-top:-8px">Tick what applies to your home, or create your own template to reuse.</p>
@@ -621,12 +816,12 @@ function presetPicker(){
 function addPresets(){
   const picked = [...document.querySelectorAll('#sheet input[type=checkbox]:checked:not(:disabled)')].map(c=>pickerList[c.value]);
   if(!picked.length) return toast('Nothing selected');
-  picked.forEach(({title,category,every,notes})=>db.tasks.push({id:uid(), title, category, every, itemId:'', lastDone:'', startDate:todayISO(), notes:notes||''}));
+  picked.forEach(({title,category,every,notes,checklist})=>db.tasks.push({id:uid(), title, category, every, itemId:'', lastDone:'', startDate:todayISO(), notes:notes||'', checklist:[...(checklist||[])]}));
   save(); closeSheet(); go('tasks'); toast(`${picked.length} task(s) added — set "last done" for accurate due dates`);
 }
 function templateForm(id, builtin){
   const t = id ? db.templates.find(x=>x.id===id)
-    : builtin!=null ? {title:PRESETS[builtin][0], category:PRESETS[builtin][1], every:PRESETS[builtin][2]}
+    : builtin!=null ? {title:PRESETS[builtin][0], category:PRESETS[builtin][1], every:PRESETS[builtin][2], checklist:PRESETS[builtin][3]||[]}
     : {category:'Other', every:6};
   const heading = id ? 'Edit your template' : builtin!=null ? 'Edit suggestion' : 'New common task';
   openSheet(`<h3>${heading}</h3>
@@ -635,6 +830,7 @@ function templateForm(id, builtin){
     <label>Category</label><select id="tCat">${catOptions(t.category)}</select>
     <label>Repeat every (months)</label><input id="tEvery" type="number" min="1" value="${t.every}">
     <div class="preset">${[1,3,6,12,24].map(m=>`<button type="button" class="chip" onclick="$('#tEvery').value=${m}">${intervalText(m)}</button>`).join('')}</div>
+    <label>Checklist (one step per line)</label><textarea id="tCheck" placeholder="Step one&#10;Step two">${esc((t.checklist||[]).join('\n'))}</textarea>
     <label>Default notes</label><textarea id="tNotes" placeholder="Checklist, parts, who to call…">${esc(t.notes)}</textarea>
     <div class="actions">
       <button class="btn ghost" onclick="presetPicker()">Back</button>
@@ -643,7 +839,7 @@ function templateForm(id, builtin){
       <button class="btn" onclick="saveTemplate('${id||''}',${builtin!=null?builtin:'null'})">Save</button></div>`);
 }
 function saveTemplate(id, builtin){
-  const data = {title:val('tTitle'), category:val('tCat'), every:Math.max(1,Number(val('tEvery'))||1), notes:val('tNotes')};
+  const data = {title:val('tTitle'), category:val('tCat'), every:Math.max(1,Number(val('tEvery'))||1), notes:val('tNotes'), checklist:lines($('#tCheck').value)};
   if(!data.title) return toast('Enter a task name');
   if(id) Object.assign(db.templates.find(x=>x.id===id), data);
   else db.templates.push({id:uid(), ...data});
@@ -657,6 +853,63 @@ function deleteTemplate(id){
 function hidePreset(i){
   db.hiddenPresets.push(PRESETS[i][0]); save(); presetPicker(); toast('Suggestion hidden');
 }
+
+/* ================= Vendors ================= */
+function vendorsList(){
+  const vs = [...(db.vendors||[])].sort((a,b)=>a.name.localeCompare(b.name));
+  openSheet(`<h3>Vendors and technicians</h3><p class="sub" style="margin-top:-8px">Save the people you call, then WhatsApp them straight from a task.</p>
+    <button class="btn ghost block" onclick="vendorForm()">+ Add vendor</button>
+    <div style="margin-top:12px">${vs.length ? vs.map(v=>{ const jobs = db.logs.filter(l=>l.vendorId===v.id);
+      return `<div class="card item row" onclick="vendorDetail('${v.id}')"><div class="icon">${ic('users')}</div><div class="grow"><div class="title">${esc(v.name)}</div><div class="sub">${esc(v.service||'')}${v.service&&v.phone?' · ':''}${esc(v.phone||'')}${jobs.length?` · ${jobs.length} job${jobs.length>1?'s':''}`:''}</div></div>${contactBtns(v)}</div>`; }).join('')
+      : '<div class="empty sub">No vendors yet. Add your air-cond technician, plumber, pest control company…</div>'}</div>`);
+}
+function vendorForm(id){
+  const v = vendorById(id) || {};
+  openSheet(`<h3>${id?'Edit':'New'} vendor</h3>
+    <label>Name *</label><input id="vName" value="${esc(v.name)}" placeholder="e.g. Ah Seng Aircond">
+    <label>Service</label><input id="vService" value="${esc(v.service)}" placeholder="e.g. Air-cond servicing" list="vservices">
+    <datalist id="vservices">${Object.keys(CATEGORIES).map(c=>`<option value="${c}">`).join('')}</datalist>
+    <label>Phone (WhatsApp)</label><input id="vPhone" type="tel" inputmode="tel" value="${esc(v.phone)}" placeholder="e.g. 012-345 6789">
+    <label>Notes</label><textarea id="vNotes" placeholder="Rates, area covered, best time to call…">${esc(v.notes)}</textarea>
+    <div class="actions"><button class="btn ghost" onclick="vendorsList()">Back</button>${id?`<button class="btn danger" onclick="deleteVendor('${id}')">Delete</button>`:''}<button class="btn" onclick="saveVendor('${id||''}')">Save</button></div>`);
+}
+function saveVendor(id){
+  const data = {name:val('vName'), service:val('vService'), phone:val('vPhone'), notes:val('vNotes')};
+  if(!data.name) return toast('Enter a name');
+  db.vendors = db.vendors || [];
+  if(id){ const v = vendorById(id); const old = v.name; Object.assign(v, data); db.logs.forEach(l=>{ if(l.vendorId===id) l.vendor = data.name; }); }
+  else { const nv = {id:uid(), ...data}; db.vendors.push(nv); db.logs.forEach(l=>{ if(!l.vendorId && l.vendor && l.vendor.toLowerCase()===data.name.toLowerCase()) l.vendorId = nv.id; }); }
+  save(); render(); vendorsList(); toast('Vendor saved');
+}
+function deleteVendor(id){
+  if(!confirm('Delete this vendor? Past records keep the name.')) return;
+  db.vendors = db.vendors.filter(v=>v.id!==id);
+  db.tasks.forEach(t=>{ if(t.vendorId===id) t.vendorId=''; }); db.logs.forEach(l=>{ if(l.vendorId===id) l.vendorId=''; });
+  save(); render(); vendorsList(); toast('Vendor deleted');
+}
+function vendorDetail(id){
+  const v = vendorById(id);
+  const jobs = db.logs.filter(l=>l.vendorId===id).sort((a,b)=>b.date.localeCompare(a.date));
+  const tasks = db.tasks.filter(t=>t.vendorId===id);
+  const spent = jobs.reduce((s,l)=>s+Number(l.cost||0),0);
+  openSheet(`<div class="row"><div class="icon">${ic('users')}</div><div class="grow"><h3 style="margin:0">${esc(v.name)}</h3><div class="sub">${esc(v.service||'Vendor')}</div></div><button class="btn small ghost" onclick="vendorForm('${id}')">Edit</button></div>
+    <dl class="detail two">${v.phone?`<div><dt>Phone</dt><dd>${esc(v.phone)}</dd></div>`:''}<div><dt>Total paid</dt><dd>${money(spent)}</dd></div></dl>
+    ${v.notes?`<dl class="detail"><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(v.notes)}</dd></dl>`:''}
+    ${v.phone?`<div class="actions"><a class="btn wa" href="https://wa.me/${waNum(v.phone)}" target="_blank" rel="noopener">${ic('chat','ic btn-ic')} WhatsApp</a><a class="btn ghost" href="tel:${esc(v.phone.replace(/\s/g,''))}">${ic('phone','ic btn-ic')} Call</a></div>`:''}
+    ${tasks.length?`<h2>Usual vendor for</h2>${tasks.map(taskRow).join('')}`:''}
+    <h2>Jobs done</h2>${jobs.length?jobs.map(logRow).join(''):'<div class="sub" style="margin:0 4px">No jobs logged yet.</div>'}
+    <div class="actions"><button class="btn ghost" onclick="vendorsList()">All vendors</button></div>`);
+}
+
+/* ================= Theme ================= */
+function applyTheme(){
+  const m = db.settings.theme || 'auto';
+  if(m==='auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = m;
+  const dark = m==='dark' || (m==='auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#7E3818' : '#B4532A';
+}
+function setTheme(m){ db.settings.theme = m; save(); applyTheme(); render(); }
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 
 /* ================= Settings & data ================= */
 function saveSettings(){
@@ -681,7 +934,7 @@ $('#importFile').onchange = e => {
   const r = new FileReader();
   r.onload = () => { try{ const d = JSON.parse(r.result); if(!d.items||!d.tasks||!d.logs) throw 0;
       if(!confirm(`Restore ${d.items.length} items, ${d.tasks.length} tasks and ${d.logs.length} records? This replaces current data.`)) return;
-      db = Object.assign(blank(), d); save(); render(); toast('Backup restored'); }catch(err){ toast('That file is not a valid backup'); } };
+      db = Object.assign(blank(), d); save(); applyTheme(); render(); toast('Backup restored'); }catch(err){ toast('That file is not a valid backup'); } };
   r.readAsText(f); e.target.value='';
 };
 function resetAll(){
@@ -742,6 +995,7 @@ function exportICS(id){
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ render(); checkReminders(); } });
 
 /* ================= Boot ================= */
+applyTheme();
 render();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(()=>{ mirror(); if(db.settings.remind){ registerPeriodic(); setTimeout(()=>checkReminders(),1500); } }).catch(()=>{});
 </script>
