@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jagalah</title>
+<meta name="theme-color" content="#B4532A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  :root{
+    --brand:#B4532A; --brand-2:#E08A5C; --brand-soft:#FBEDE5; --slate:#2F4F4F;
+    --bg:#FAF6F3; --card:#FFFFFF; --text:#2A2421; --muted:#7A6E68; --line:#EDE4DF;
+    --red:#DC2626; --red-soft:#FDECEC; --amber:#A16207; --amber-soft:#FEF6D8; --green:#15803D; --green-soft:#E8F6EC;
+    --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px}
+  header h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px}
+  header p{margin:2px 0 0;font-size:13px;opacity:.85}
+  main{max-width:720px;margin:0 auto;padding:16px 14px 110px}
+  nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  nav button{flex:1;background:none;border:0;color:var(--muted);font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
+  nav button svg{width:23px;height:23px}
+  nav button.active{color:var(--brand);font-weight:600}
+  .fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:6;width:56px;height:56px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:30px;line-height:1;box-shadow:0 4px 14px rgba(180,83,42,.4);cursor:pointer}
+  h2{font-size:15px;margin:22px 4px 10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+  h2:first-child{margin-top:4px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:10px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;text-align:center}
+  .stat b{display:block;font-size:22px}
+  .stat span{font-size:12px;color:var(--muted)}
+  .stat.red b{color:var(--red)} .stat.amber b{color:var(--amber)}
+  .row{display:flex;align-items:center;gap:12px}
+  .row .grow{flex:1;min-width:0}
+  .title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{font-size:13px;color:var(--muted)}
+  .item{cursor:pointer}
+  .icon{width:40px;height:40px;border-radius:11px;background:var(--brand-soft);display:grid;place-items:center;font-size:20px;flex:none}
+  .pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+  .pill.red{background:var(--red-soft);color:var(--red)} .pill.amber{background:var(--amber-soft);color:var(--amber)} .pill.green{background:var(--green-soft);color:var(--green)} .pill.grey{background:#F3EEEA;color:var(--muted)}
+  .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;background:var(--brand);color:#fff}
+  .btn.small{padding:6px 11px;font-size:13px}
+  .btn.ghost{background:var(--brand-soft);color:var(--brand)}
+  .btn.danger{background:var(--red-soft);color:var(--red)}
+  .btn.block{width:100%}
+  .empty{text-align:center;color:var(--muted);padding:26px 10px}
+  .empty .big{font-size:36px}
+  .search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;margin-bottom:12px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
+  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .amount{font-weight:650;white-space:nowrap}
+  .month{font-size:13px;font-weight:600;color:var(--muted);margin:16px 4px 8px;display:flex;justify-content:space-between}
+  /* sheet */
+  .backdrop{position:fixed;inset:0;background:rgba(30,20,15,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}
+  .backdrop.open{display:flex}
+  .sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));animation:up .2s ease}
+  @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+  .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 10px}
+  .sheet h3{margin:4px 0 14px;font-size:18px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--text)}
+  textarea{min-height:70px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .actions{display:flex;gap:10px;margin-top:18px}
+  .actions .btn{flex:1}
+  .menu button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px;font-size:15px;cursor:pointer;color:var(--text)}
+  .menu button:last-child{border:0}
+  .menu .icon{width:36px;height:36px}
+  .detail dt{font-size:12px;color:var(--muted);margin-top:10px}
+  .detail dd{margin:2px 0 0}
+  .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2F4F4F;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .preset{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Jagalah</h1>
+  <p id="headerSub">Your home's service book</p>
+</header>
+
+<main id="view"></main>
+
+<button class="fab" id="fab" aria-label="Add">+</button>
+
+<nav id="nav">
+  <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-tab="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>Schedule</button>
+  <button data-tab="items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Items</button>
+  <button data-tab="logs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 11h8M8 15h8M8 7h5"/></svg>History</button>
+  <button data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>More</button>
+</nav>
+
+<div class="backdrop" id="backdrop"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+
+<script>
+/* ================= Data ================= */
+const KEY = 'hml-data-v1';
+const CATEGORIES = {
+  'Air-cond':'❄️','Plumbing':'🚰','Water filter':'💧','Electrical':'⚡','Appliance':'🔌',
+  'Roof & gutter':'🏠','Garden & outdoor':'🌿','Gate & security':'🔒','Pest control':'🐜',
+  'Safety':'🧯','Painting & walls':'🎨','Furniture':'🛋️','Other':'🔧'
+};
+const LOG_TYPES = ['Service','Repair','Replacement','Inspection','Cleaning','Installation','Other'];
+
+// Typical Malaysian-home maintenance suggestions: [title, category, every N months]
+const PRESETS = [
+  ['Air-cond general service','Air-cond',6],
+  ['Air-cond chemical wash','Air-cond',12],
+  ['Water filter cartridge change','Water filter',6],
+  ['Outdoor master filter backwash','Water filter',3],
+  ['Water tank cleaning','Plumbing',24],
+  ['Water heater check','Plumbing',12],
+  ['Gutter & roof drain cleaning','Roof & gutter',6],
+  ['Roof inspection (leaks, tiles)','Roof & gutter',12],
+  ['Autogate motor service','Gate & security',12],
+  ['Termite inspection','Pest control',12],
+  ['Pest control treatment','Pest control',6],
+  ['Fire extinguisher check','Safety',12],
+  ['Smoke detector battery','Safety',12],
+  ['Washing machine drum clean','Appliance',1],
+  ['Fridge coil & seal clean','Appliance',6],
+  ['Kitchen hood filter clean','Appliance',3],
+  ['ELCB / trip switch test','Electrical',6],
+  ['Ceiling fan clean','Electrical',3],
+  ['Grass cutting','Garden & outdoor',1],
+  ['Exterior repaint','Painting & walls',60]
+];
+
+let db = load();
+function blank(){ return {items:[], tasks:[], logs:[], settings:{currency:'RM', dueSoonDays:14, homeName:''}}; }
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && d.items) return Object.assign(blank(), d, {settings:Object.assign(blank().settings, d.settings||{})}); }catch(e){}
+  return blank();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){ toast('Could not save — storage full?'); } mirror(); }
+function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('hml',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=rej; }); }
+async function mirror(){ try{
+  const snap = {soon:db.settings.dueSoonDays, on:!!db.settings.remind, tasks:db.tasks.map(t=>({title:t.title, due:nextDue(t)}))};
+  const d = await idb(); d.transaction('kv','readwrite').objectStore('kv').put(snap,'snapshot');
+}catch(e){} }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+/* ================= Helpers ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const parse = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function addMonths(s, n){ const d=parse(s); const day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+Number(n)); const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(); d.setDate(Math.min(day,last)); return iso(d); }
+const daysBetween = (a,b) => Math.round((parse(b)-parse(a))/86400000);
+const fmtDate = s => s ? parse(s).toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'}) : '—';
+const money = n => `${db.settings.currency} ${Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+const itemById = id => db.items.find(i=>i.id===id);
+const taskById = id => db.tasks.find(t=>t.id===id);
+const catIcon = c => CATEGORIES[c] || '🔧';
+const intervalText = m => m==1?'Monthly': m==12?'Yearly': m%12==0?`Every ${m/12} years`:`Every ${m} months`;
+
+function nextDue(t){
+  if(t.lastDone) return addMonths(t.lastDone, t.every);
+  return t.startDate || todayISO();
+}
+function status(t){
+  const days = daysBetween(todayISO(), nextDue(t));
+  if(days < 0) return {key:'overdue', days, cls:'red', label:`${-days}d overdue`};
+  if(days === 0) return {key:'due', days, cls:'red', label:'Due today'};
+  if(days <= db.settings.dueSoonDays) return {key:'soon', days, cls:'amber', label:`In ${days}d`};
+  return {key:'ok', days, cls:'green', label: days>60 ? fmtDate(nextDue(t)) : `In ${days}d`};
+}
+function warrantyPill(i){
+  if(!i.warrantyUntil) return '';
+  const d = daysBetween(todayISO(), i.warrantyUntil);
+  if(d < 0) return `<span class="pill grey">Warranty ended</span>`;
+  if(d <= 60) return `<span class="pill amber">Warranty ends in ${d}d</span>`;
+  return `<span class="pill green">Under warranty</span>`;
+}
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ================= Navigation ================= */
+let tab = 'home', itemFilter = 'All', itemQuery = '', logQuery = '';
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
+function go(t){
+  tab = t;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.tab===t));
+  window.scrollTo(0,0); render();
+}
+$('#fab').onclick = () => {
+  if(tab==='items') return itemForm();
+  if(tab==='tasks') return taskForm();
+  if(tab==='logs') return logForm();
+  quickAdd();
+};
+
+function render(){
+  $('#headerSub').textContent = db.settings.homeName || 'Your home's service book';
+  $('#fab').style.display = tab==='more' ? 'none' : '';
+  ({home:renderHome, tasks:renderTasks, items:renderItems, logs:renderLogs, more:renderMore})[tab]();
+}
+
+/* ================= Views ================= */
+function taskRow(t){
+  const s = status(t), it = itemById(t.itemId);
+  return `<div class="card item row" onclick="taskDetail('${t.id}')">
+    <div class="icon">${catIcon(it?.category || t.category)}</div>
+    <div class="grow"><div class="title">${esc(t.title)}</div>
+      <div class="sub">${esc(it?.name || t.category || '')}${it?.room?' · '+esc(it.room):''} · ${intervalText(t.every)}</div></div>
+    <span class="pill ${s.cls}">${s.label}</span></div>`;
+}
+function logRow(l){
+  const it = itemById(l.itemId) || {category: taskById(l.taskId)?.category};
+  return `<div class="card item row" onclick="logDetail('${l.id}')">
+    <div class="icon">${catIcon(it?.category || l.category)}</div>
+    <div class="grow"><div class="title">${esc(l.title)}</div>
+      <div class="sub">${fmtDate(l.date)} · ${esc(l.type)}${it?.name?' · '+esc(it.name):''}${l.vendor?' · '+esc(l.vendor):''}</div></div>
+    ${l.cost? `<div class="amount">${money(l.cost)}</div>`:''}</div>`;
+}
+function sortedTasks(){ return [...db.tasks].sort((a,b)=> nextDue(a).localeCompare(nextDue(b))); }
+
+function renderHome(){
+  const tasks = sortedTasks();
+  const overdue = tasks.filter(t=>['overdue','due'].includes(status(t).key));
+  const soon = tasks.filter(t=>status(t).key==='soon');
+  const year = new Date().getFullYear();
+  const spent = db.logs.filter(l=>l.date?.startsWith(year)).reduce((s,l)=>s+Number(l.cost||0),0);
+  const recent = [...db.logs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+  const warranties = db.items.filter(i=>i.warrantyUntil && daysBetween(todayISO(),i.warrantyUntil)>=0 && daysBetween(todayISO(),i.warrantyUntil)<=60);
+
+  let h = `<div class="stats">
+    <div class="stat red"><b>${overdue.length}</b><span>Due now</span></div>
+    <div class="stat amber"><b>${soon.length}</b><span>Due soon</span></div>
+    <div class="stat"><b style="font-size:16px;line-height:30px">${money(spent)}</b><span>Spent ${year}</span></div></div>`;
+
+  if(!db.items.length && !db.tasks.length && !db.logs.length){
+    h += `<div class="card empty" style="margin-top:14px"><div class="big">🏡</div>
+      <p><b>Welcome!</b><br>Start by adding the things you maintain — air-conds, water filter, autogate — then set how often each needs servicing.</p>
+      <button class="btn" onclick="presetPicker()">Pick common tasks</button>
+      <p class="sub" style="margin-top:14px">or tap + to add your own</p></div>`;
+    $('#view').innerHTML = h; return;
+  }
+  h += `<h2>Needs attention</h2>`;
+  const attention = [...overdue, ...soon];
+  h += attention.length ? attention.map(taskRow).join('') : `<div class="card empty">✅ All caught up — nothing due in the next ${db.settings.dueSoonDays} days.</div>`;
+  if(warranties.length){
+    h += `<h2>Warranty ending</h2>` + warranties.map(i=>`<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div><div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">Ends ${fmtDate(i.warrantyUntil)}</div></div>${warrantyPill(i)}</div>`).join('');
+  }
+  const upcoming = tasks.filter(t=>status(t).key==='ok').slice(0,3);
+  if(upcoming.length) h += `<h2>Coming up</h2>` + upcoming.map(taskRow).join('');
+  h += `<h2>Recent work</h2>` + (recent.length ? recent.map(logRow).join('') : `<div class="card empty">No work logged yet.</div>`);
+  $('#view').innerHTML = h;
+}
+
+function renderTasks(){
+  const tasks = sortedTasks();
+  if(!tasks.length){
+    $('#view').innerHTML = `<div class="card empty"><div class="big">📅</div><p>No recurring tasks yet.</p>
+      <button class="btn" onclick="presetPicker()">Pick common tasks</button> <button class="btn ghost" onclick="taskForm()">Add my own</button></div>`;
+    return;
+  }
+  const groups = {overdue:[], soon:[], ok:[]};
+  tasks.forEach(t=>{ const k=status(t).key; (k==='due'?groups.overdue:groups[k]).push(t); });
+  let h='';
+  if(groups.overdue.length) h += `<h2>Due now</h2>` + groups.overdue.map(taskRow).join('');
+  if(groups.soon.length) h += `<h2>Due soon</h2>` + groups.soon.map(taskRow).join('');
+  if(groups.ok.length) h += `<h2>Later</h2>` + groups.ok.map(taskRow).join('');
+  h += `<button class="btn ghost block" style="margin-top:12px" onclick="presetPicker()">+ Add from common tasks</button>`;
+  $('#view').innerHTML = h;
+}
+
+function renderItems(){
+  const cats = ['All', ...new Set(db.items.map(i=>i.category))];
+  const q = itemQuery.toLowerCase();
+  const list = db.items.filter(i => (itemFilter==='All'||i.category===itemFilter) &&
+    (!q || [i.name,i.room,i.brand,i.model].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>a.name.localeCompare(b.name));
+  let h = `<input class="search" placeholder="Search items, rooms, brands…" value="${esc(itemQuery)}" oninput="itemQuery=this.value;renderItemsList()">`;
+  if(cats.length>2) h += `<div class="chips">${cats.map(c=>`<button class="chip ${c===itemFilter?'on':''}" onclick="itemFilter='${esc(c)}';renderItems()">${c==='All'?'All':catIcon(c)+' '+esc(c)}</button>`).join('')}</div>`;
+  h += `<div id="itemsList"></div>`;
+  $('#view').innerHTML = h; renderItemsList();
+}
+function renderItemsList(){
+  const q = itemQuery.toLowerCase();
+  const list = db.items.filter(i => (itemFilter==='All'||i.category===itemFilter) &&
+    (!q || [i.name,i.room,i.brand,i.model].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
+  $('#itemsList').innerHTML = list.length ? list.map(i=>{
+    const tasks = db.tasks.filter(t=>t.itemId===i.id);
+    const worst = tasks.map(status).sort((a,b)=>a.days-b.days)[0];
+    return `<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div>
+      <div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">${esc(i.room||i.category)}${i.brand?' · '+esc(i.brand):''}</div></div>
+      ${worst && worst.key!=='ok' ? `<span class="pill ${worst.cls}">${worst.label}</span>` : warrantyPill(i)}</div>`;
+  }).join('') : `<div class="card empty"><div class="big">🧰</div><p>${db.items.length?'No matching items.':'No items yet. Add your air-conds, water heater, autogate and so on.'}</p>${db.items.length?'':'<button class="btn" onclick="itemForm()">Add item</button>'}</div>`;
+}
+
+function renderLogs(){
+  let h = `<input class="search" placeholder="Search history…" value="${esc(logQuery)}" oninput="logQuery=this.value;renderLogList()"><div id="logList"></div>`;
+  $('#view').innerHTML = h; renderLogList();
+}
+function renderLogList(){
+  const q = logQuery.toLowerCase();
+  const logs = db.logs.filter(l => !q || [l.title,l.vendor,l.notes,l.type,itemById(l.itemId)?.name].join(' ').toLowerCase().includes(q))
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  if(!logs.length){ $('#logList').innerHTML = `<div class="card empty"><div class="big">📒</div><p>${db.logs.length?'No matches.':'Nothing logged yet. Every service, repair or replacement you record shows up here.'}</p></div>`; return; }
+  let h='', cur='';
+  const byMonth = {};
+  logs.forEach(l=>{ const m=l.date.slice(0,7); byMonth[m]=(byMonth[m]||0)+Number(l.cost||0); });
+  logs.forEach(l=>{
+    const m = l.date.slice(0,7);
+    if(m!==cur){ cur=m; h += `<div class="month"><span>${parse(m+'-01').toLocaleDateString('en-MY',{month:'long',year:'numeric'})}</span><span>${money(byMonth[m])}</span></div>`; }
+    h += logRow(l);
+  });
+  $('#logList').innerHTML = h;
+}
+
+function renderMore(){
+  const total = db.logs.reduce((s,l)=>s+Number(l.cost||0),0);
+  const byCat = {};
+  db.logs.forEach(l=>{ const c = itemById(l.itemId)?.category || l.category || 'Other'; byCat[c]=(byCat[c]||0)+Number(l.cost||0); });
+  const catRows = Object.entries(byCat).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  const max = Math.max(1, ...catRows.map(r=>r[1]));
+  $('#view').innerHTML = `
+    <h2>Spending by category (all time)</h2>
+    <div class="card">${catRows.length ? catRows.map(([c,v])=>`<div style="margin:8px 0"><div class="row"><span class="grow">${catIcon(c)} ${esc(c)}</span><span class="amount">${money(v)}</span></div>
+      <div style="height:6px;background:var(--brand-soft);border-radius:4px;margin-top:5px"><div style="height:6px;width:${v/max*100}%;background:var(--brand);border-radius:4px"></div></div></div>`).join('') + `<div class="row" style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b class="grow">Total</b><b>${money(total)}</b></div>` : '<div class="sub">No costs logged yet.</div>'}</div>
+    <h2>Settings</h2>
+    <div class="card">
+      <label style="margin-top:0">Home name (shown at top)</label><input id="sHome" value="${esc(db.settings.homeName)}" placeholder="e.g. Rumah Bangi">
+      <div class="two"><div><label>Currency</label><input id="sCur" value="${esc(db.settings.currency)}"></div>
+      <div><label>"Due soon" window (days)</label><input id="sSoon" type="number" min="1" value="${db.settings.dueSoonDays}"></div></div>
+      <button class="btn block" style="margin-top:14px" onclick="saveSettings()">Save settings</button>
+    </div>
+    <h2>Reminders</h2>
+    <div class="card menu">
+      <button onclick="toggleReminders()"><span class="icon">🔔</span><span class="grow">Phone notifications: <b>${remindState()}</b><div class="sub">Alerts you when tasks are due or overdue. Works best after installing the app to your home screen.</div></span></button>
+      <button onclick="exportICS()"><span class="icon">📆</span><span class="grow">Add all tasks to calendar<div class="sub">Downloads a file for Google Calendar with a 9am reminder on each due date</div></span></button>
+    </div>
+    <h2>Your data</h2>
+    <div class="card menu">
+      <button onclick="exportJSON()"><span class="icon">💾</span><span class="grow">Back up (JSON)<div class="sub">Save a copy to restore later or move to another phone</div></span></button>
+      <button onclick="$('#importFile').click()"><span class="icon">📂</span><span class="grow">Restore from backup<div class="sub">Replaces current data</div></span></button>
+      <button onclick="exportCSV()"><span class="icon">📊</span><span class="grow">Export history (CSV)<div class="sub">Open in Excel or Google Sheets</div></span></button>
+      <button onclick="resetAll()"><span class="icon" style="background:var(--red-soft)">🗑️</span><span class="grow" style="color:var(--red)">Delete all data</span></button>
+    </div>
+    <p class="sub" style="text-align:center;margin-top:18px">${db.items.length} items · ${db.tasks.length} tasks · ${db.logs.length} records<br>Data is stored on this device only.</p>`;
+}
+
+/* ================= Sheets / forms ================= */
+function openSheet(html){ $('#sheet').innerHTML = `<div class="grab"></div>` + html; $('#backdrop').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeSheet(){ $('#backdrop').classList.remove('open'); document.body.style.overflow=''; }
+$('#backdrop').onclick = e => { if(e.target.id==='backdrop') closeSheet(); };
+const val = id => $('#'+id).value.trim();
+const catOptions = sel => Object.keys(CATEGORIES).map(c=>`<option ${c===sel?'selected':''}>${c}</option>`).join('');
+const itemOptions = (sel, none='— None —') => `<option value="">${none}</option>` + [...db.items].sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<option value="${i.id}" ${i.id===sel?'selected':''}>${esc(i.name)}${i.room?' ('+esc(i.room)+')':''}</option>`).join('');
+
+function quickAdd(){
+  openSheet(`<h3>Add</h3><div class="menu">
+    <button onclick="logForm()"><span class="icon">📝</span><span class="grow">Log work done<div class="sub">Service, repair, replacement…</div></span></button>
+    <button onclick="taskForm()"><span class="icon">📅</span><span class="grow">Recurring task<div class="sub">e.g. Air-cond service every 6 months</div></span></button>
+    <button onclick="itemForm()"><span class="icon">🧰</span><span class="grow">Item / appliance<div class="sub">Something you maintain</div></span></button>
+    <button onclick="presetPicker()"><span class="icon">✨</span><span class="grow">Common tasks<div class="sub">Quick-start checklist</div></span></button></div>`);
+}
+
+function itemForm(id){
+  const i = itemById(id) || {category:'Air-cond'};
+  openSheet(`<h3>${id?'Edit':'New'} item</h3>
+    <label>Name *</label><input id="fName" value="${esc(i.name)}" placeholder="e.g. Master bedroom air-cond">
+    <div class="two"><div><label>Category</label><select id="fCat">${catOptions(i.category)}</select></div>
+    <div><label>Room / location</label><input id="fRoom" value="${esc(i.room)}" placeholder="e.g. Kitchen"></div></div>
+    <div class="two"><div><label>Brand</label><input id="fBrand" value="${esc(i.brand)}" placeholder="e.g. Daikin"></div>
+    <div><label>Model / serial</label><input id="fModel" value="${esc(i.model)}"></div></div>
+    <div class="two"><div><label>Installed / bought</label><input id="fInst" type="date" value="${esc(i.installDate)}"></div>
+    <div><label>Warranty until</label><input id="fWar" type="date" value="${esc(i.warrantyUntil)}"></div></div>
+    <label>Price paid</label><input id="fPrice" type="number" step="0.01" inputmode="decimal" value="${esc(i.price)}">
+    <label>Notes</label><textarea id="fNotes" placeholder="Filter size, technician contact, receipt location…">${esc(i.notes)}</textarea>
+    <div class="actions">${id?`<button class="btn danger" onclick="deleteItem('${id}')">Delete</button>`:''}<button class="btn" onclick="saveItem('${id||''}')">Save</button></div>`);
+}
+function saveItem(id){
+  const data = {name:val('fName'), category:val('fCat'), room:val('fRoom'), brand:val('fBrand'), model:val('fModel'), installDate:val('fInst'), warrantyUntil:val('fWar'), price:val('fPrice'), notes:val('fNotes')};
+  if(!data.name) return toast('Please enter a name');
+  if(id) Object.assign(itemById(id), data); else db.items.push({id:uid(), ...data});
+  save(); closeSheet(); render(); toast('Item saved');
+}
+function deleteItem(id){
+  const n = db.tasks.filter(t=>t.itemId===id).length;
+  if(!confirm(`Delete this item?${n?` Its ${n} recurring task(s) will also be removed.`:''} Logged history is kept.`)) return;
+  db.items = db.items.filter(i=>i.id!==id); db.tasks = db.tasks.filter(t=>t.itemId!==id);
+  db.logs.forEach(l=>{ if(l.itemId===id){ l.category = l.category || 'Other'; l.itemId=''; } });
+  save(); closeSheet(); render(); toast('Item deleted');
+}
+function itemDetail(id){
+  const i = itemById(id);
+  const tasks = db.tasks.filter(t=>t.itemId===id);
+  const logs = db.logs.filter(l=>l.itemId===id).sort((a,b)=>b.date.localeCompare(a.date));
+  const spent = logs.reduce((s,l)=>s+Number(l.cost||0),0);
+  openSheet(`<div class="row"><div class="icon">${catIcon(i.category)}</div><div class="grow"><h3 style="margin:0">${esc(i.name)}</h3><div class="sub">${esc(i.category)}${i.room?' · '+esc(i.room):''}</div></div><button class="btn small ghost" onclick="itemForm('${id}')">Edit</button></div>
+    <dl class="detail two">
+      ${i.brand||i.model?`<div><dt>Brand / model</dt><dd>${esc([i.brand,i.model].filter(Boolean).join(' · '))}</dd></div>`:''}
+      ${i.installDate?`<div><dt>Installed</dt><dd>${fmtDate(i.installDate)}</dd></div>`:''}
+      ${i.warrantyUntil?`<div><dt>Warranty until</dt><dd>${fmtDate(i.warrantyUntil)} ${warrantyPill(i)}</dd></div>`:''}
+      ${i.price?`<div><dt>Price paid</dt><dd>${money(i.price)}</dd></div>`:''}
+      <div><dt>Maintenance spent</dt><dd>${money(spent)}</dd></div>
+    </dl>${i.notes?`<dl class="detail"><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(i.notes)}</dd></dl>`:''}
+    <h2>Schedule</h2>${tasks.length?tasks.map(taskRow).join(''):'<div class="sub" style="margin:0 4px 8px">No recurring tasks.</div>'}
+    <button class="btn ghost small" onclick="taskForm(null,'${id}')">+ Add task</button>
+    <h2>History</h2>${logs.length?logs.map(logRow).join(''):'<div class="sub" style="margin:0 4px 8px">No records yet.</div>'}
+    <button class="btn ghost small" onclick="logForm(null,{itemId:'${id}'})">+ Log work</button>`);
+}
+
+function taskForm(id, itemId){
+  const t = taskById(id) || {every:6, itemId:itemId||'', startDate:todayISO()};
+  openSheet(`<h3>${id?'Edit':'New'} recurring task</h3>
+    <label>Task *</label><input id="fTitle" value="${esc(t.title)}" placeholder="e.g. Air-cond general service">
+    <label>For item</label><select id="fItem">${itemOptions(t.itemId,'— Whole house / general —')}</select>
+    <label>Category (if no item)</label><select id="fCat">${catOptions(t.category||'Other')}</select>
+    <label>Repeat every</label>
+    <div class="two"><input id="fEvery" type="number" min="1" value="${t.every}"><select disabled><option>month(s)</option></select></div>
+    <div class="preset">${[1,3,6,12,24].map(m=>`<button type="button" class="chip" onclick="$('#fEvery').value=${m}">${intervalText(m)}</button>`).join('')}</div>
+    <div class="two"><div><label>Last done</label><input id="fLast" type="date" value="${esc(t.lastDone)}"></div>
+    <div><label>First due (if never done)</label><input id="fStart" type="date" value="${esc(t.startDate)}"></div></div>
+    <div class="hint">Next due is calculated from "last done". Leave it blank if you don't know.</div>
+    <label>Notes</label><textarea id="fNotes" placeholder="What to check, parts needed, who to call…">${esc(t.notes)}</textarea>
+    <div class="actions">${id?`<button class="btn danger" onclick="deleteTask('${id}')">Delete</button>`:''}<button class="btn" onclick="saveTask('${id||''}')">Save</button></div>`);
+}
+function saveTask(id){
+  const data = {title:val('fTitle'), itemId:val('fItem'), category:val('fCat'), every:Math.max(1,Number(val('fEvery'))||1), lastDone:val('fLast'), startDate:val('fStart')||todayISO(), notes:val('fNotes')};
+  if(!data.title) return toast('Please enter a task name');
+  if(id) Object.assign(taskById(id), data); else db.tasks.push({id:uid(), ...data});
+  save(); closeSheet(); render(); toast('Task saved');
+}
+function deleteTask(id){
+  if(!confirm('Delete this recurring task? Logged history is kept.')) return;
+  db.tasks = db.tasks.filter(t=>t.id!==id); save(); closeSheet(); render(); toast('Task deleted');
+}
+function taskDetail(id){
+  const t = taskById(id), it = itemById(t.itemId), s = status(t);
+  const logs = db.logs.filter(l=>l.taskId===id).sort((a,b)=>b.date.localeCompare(a.date));
+  openSheet(`<div class="row"><div class="icon">${catIcon(it?.category||t.category)}</div><div class="grow"><h3 style="margin:0">${esc(t.title)}</h3><div class="sub">${esc(it?.name||t.category)} · ${intervalText(t.every)}</div></div><span class="pill ${s.cls}">${s.label}</span></div>
+    <dl class="detail two"><div><dt>Next due</dt><dd>${fmtDate(nextDue(t))}</dd></div><div><dt>Last done</dt><dd>${fmtDate(t.lastDone)}</dd></div></dl>
+    ${t.notes?`<dl class="detail"><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(t.notes)}</dd></dl>`:''}
+    <div class="actions"><button class="btn" onclick="logForm(null,{taskId:'${id}'})">✓ Mark done</button><button class="btn ghost" onclick="snooze('${id}')">Snooze 1 week</button></div>
+    <div class="actions" style="margin-top:8px"><button class="btn ghost" onclick="taskForm('${id}')">Edit task</button><button class="btn ghost" onclick="exportICS('${id}')">📆 Calendar</button>${it?`<button class="btn ghost" onclick="itemDetail('${it.id}')">Open item</button>`:''}</div>
+    <h2>Done before</h2>${logs.length?logs.map(logRow).join(''):'<div class="sub" style="margin:0 4px">Not done yet.</div>'}`);
+}
+function snooze(id){
+  const t = taskById(id); const due = nextDue(t);
+  const d = parse(due < todayISO() ? todayISO() : due); d.setDate(d.getDate()+7);
+  // shift lastDone so that next due lands 1 week later
+  t.lastDone = addMonths(iso(d), -t.every);
+  save(); closeSheet(); render(); toast('Snoozed 1 week');
+}
+
+function logForm(id, pre={}){
+  const l = db.logs.find(x=>x.id===id) || {date:todayISO(), type:'Service', ...pre};
+  const t = taskById(l.taskId);
+  if(t && !id){ l.title = l.title || t.title; l.itemId = l.itemId || t.itemId; }
+  openSheet(`<h3>${id?'Edit record':t?'Mark done':'Log work done'}</h3>
+    <label>What was done *</label><input id="fTitle" value="${esc(l.title)}" placeholder="e.g. Replaced kitchen tap">
+    <div class="two"><div><label>Date</label><input id="fDate" type="date" value="${esc(l.date)}"></div>
+    <div><label>Type</label><select id="fType">${LOG_TYPES.map(x=>`<option ${x===l.type?'selected':''}>${x}</option>`).join('')}</select></div></div>
+    <label>Item</label><select id="fItem">${itemOptions(l.itemId,'— Whole house / general —')}</select>
+    <label>Linked recurring task</label><select id="fTask"><option value="">— None —</option>${sortedTasks().map(x=>`<option value="${x.id}" ${x.id===l.taskId?'selected':''}>${esc(x.title)}</option>`).join('')}</select>
+    <div class="hint">Linking a task resets its next due date from this date.</div>
+    <div class="two"><div><label>Cost (${esc(db.settings.currency)})</label><input id="fCost" type="number" step="0.01" inputmode="decimal" value="${esc(l.cost)}"></div>
+    <div><label>Done by / vendor</label><input id="fVendor" value="${esc(l.vendor)}" placeholder="DIY / company name" list="vendors"></div></div>
+    <datalist id="vendors">${[...new Set(db.logs.map(x=>x.vendor).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
+    <label>Notes</label><textarea id="fNotes" placeholder="Parts used, warranty on the work, phone number…">${esc(l.notes)}</textarea>
+    <div class="actions">${id?`<button class="btn danger" onclick="deleteLog('${id}')">Delete</button>`:''}<button class="btn" onclick="saveLog('${id||''}')">Save</button></div>`);
+}
+function saveLog(id){
+  const data = {title:val('fTitle'), date:val('fDate')||todayISO(), type:val('fType'), itemId:val('fItem'), taskId:val('fTask'), cost:val('fCost'), vendor:val('fVendor'), notes:val('fNotes')};
+  if(!data.title) return toast('Please describe what was done');
+  if(id) Object.assign(db.logs.find(x=>x.id===id), data); else db.logs.push({id:uid(), ...data});
+  if(data.taskId) recalcLastDone(data.taskId);
+  save(); closeSheet(); render(); toast(data.taskId?'Done! Next due date updated':'Record saved');
+}
+function recalcLastDone(taskId){
+  const t = taskById(taskId); if(!t) return;
+  const dates = db.logs.filter(l=>l.taskId===taskId).map(l=>l.date).sort();
+  if(dates.length) t.lastDone = dates[dates.length-1] > (t.lastDone||'') ? dates[dates.length-1] : t.lastDone;
+}
+function deleteLog(id){
+  if(!confirm('Delete this record?')) return;
+  db.logs = db.logs.filter(l=>l.id!==id); save(); closeSheet(); render(); toast('Record deleted');
+}
+function logDetail(id){
+  const l = db.logs.find(x=>x.id===id), it = itemById(l.itemId), t = taskById(l.taskId);
+  openSheet(`<div class="row"><div class="icon">${catIcon(it?.category||l.category)}</div><div class="grow"><h3 style="margin:0">${esc(l.title)}</h3><div class="sub">${fmtDate(l.date)} · ${esc(l.type)}</div></div>${l.cost?`<div class="amount">${money(l.cost)}</div>`:''}</div>
+    <dl class="detail two">${it?`<div><dt>Item</dt><dd>${esc(it.name)}</dd></div>`:''}${t?`<div><dt>Task</dt><dd>${esc(t.title)}</dd></div>`:''}${l.vendor?`<div><dt>Done by</dt><dd>${esc(l.vendor)}</dd></div>`:''}</dl>
+    ${l.notes?`<dl class="detail"><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(l.notes)}</dd></dl>`:''}
+    <div class="actions"><button class="btn ghost" onclick="logForm('${id}')">Edit</button><button class="btn ghost" onclick="logForm(null,{title:${esc(JSON.stringify(l.title))},itemId:'${l.itemId||''}',taskId:'${l.taskId||''}',type:'${esc(l.type)}',vendor:${esc(JSON.stringify(l.vendor||''))},cost:'${esc(l.cost||'')}'})">Duplicate</button></div>`);
+}
+
+function presetPicker(){
+  const existing = new Set(db.tasks.map(t=>t.title));
+  openSheet(`<h3>Common maintenance tasks</h3><p class="sub" style="margin-top:-8px">Tick what applies to your home. You can edit intervals and link them to items later.</p>
+    ${PRESETS.map((p,i)=>`<label class="card row" style="margin:0 0 8px;font-weight:500;color:var(--text);cursor:pointer;padding:11px 14px">
+      <input type="checkbox" value="${i}" ${existing.has(p[0])?'disabled checked':''} style="width:20px;height:20px;flex:none">
+      <span class="grow">${catIcon(p[1])} ${esc(p[0])}<div class="sub">${intervalText(p[2])}${existing.has(p[0])?' · already added':''}</div></span></label>`).join('')}
+    <div class="actions"><button class="btn" onclick="addPresets()">Add selected</button></div>`);
+}
+function addPresets(){
+  const picked = [...document.querySelectorAll('#sheet input[type=checkbox]:checked:not(:disabled)')].map(c=>PRESETS[c.value]);
+  if(!picked.length) return toast('Nothing selected');
+  picked.forEach(([title,category,every])=>db.tasks.push({id:uid(), title, category, every, itemId:'', lastDone:'', startDate:todayISO(), notes:''}));
+  save(); closeSheet(); go('tasks'); toast(`${picked.length} task(s) added — set "last done" for accurate due dates`);
+}
+
+/* ================= Settings & data ================= */
+function saveSettings(){
+  db.settings.homeName = val('sHome'); db.settings.currency = val('sCur')||'RM';
+  db.settings.dueSoonDays = Math.max(1, Number(val('sSoon'))||14);
+  save(); render(); toast('Settings saved');
+}
+function download(name, content, type){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content],{type})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+}
+function exportJSON(){ download(`jagalah-backup-${todayISO()}.json`, JSON.stringify(db,null,2), 'application/json'); toast('Backup downloaded'); }
+function exportCSV(){
+  const q = v => `"${String(v??'').replace(/"/g,'""')}"`;
+  const rows = [['Date','Title','Type','Item','Room','Category','Task','Vendor','Cost','Notes']];
+  [...db.logs].sort((a,b)=>a.date.localeCompare(b.date)).forEach(l=>{ const it=itemById(l.itemId);
+    rows.push([l.date,l.title,l.type,it?.name,it?.room,it?.category||l.category,taskById(l.taskId)?.title,l.vendor,l.cost,l.notes]); });
+  download(`jagalah-history-${todayISO()}.csv`, '﻿'+rows.map(r=>r.map(q).join(',')).join('\n'), 'text/csv'); toast('CSV downloaded');
+}
+$('#importFile').onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { try{ const d = JSON.parse(r.result); if(!d.items||!d.tasks||!d.logs) throw 0;
+      if(!confirm(`Restore ${d.items.length} items, ${d.tasks.length} tasks and ${d.logs.length} records? This replaces current data.`)) return;
+      db = Object.assign(blank(), d); save(); render(); toast('Backup restored'); }catch(err){ toast('That file is not a valid backup'); } };
+  r.readAsText(f); e.target.value='';
+};
+function resetAll(){
+  if(!confirm('Delete ALL items, tasks and history from this device? Consider backing up first.')) return;
+  db = blank(); save(); render(); toast('All data deleted');
+}
+
+/* ================= Reminders ================= */
+function remindState(){
+  if(!('Notification' in window)) return 'not supported on this browser';
+  if(Notification.permission==='denied') return 'blocked in browser settings';
+  return db.settings.remind && Notification.permission==='granted' ? 'On' : 'Off';
+}
+async function toggleReminders(){
+  if(!('Notification' in window)) return toast('Notifications not supported here');
+  if(db.settings.remind){ db.settings.remind=false; save(); render(); return toast('Reminders off'); }
+  const perm = await Notification.requestPermission();
+  if(perm!=='granted') return toast('Permission not given');
+  db.settings.remind = true; db.settings.lastNotified = ''; save(); render();
+  await registerPeriodic(); checkReminders(true);
+}
+async function registerPeriodic(){
+  try{ const reg = await navigator.serviceWorker.ready;
+    if('periodicSync' in reg) await reg.periodicSync.register('hml-check',{minInterval: 12*60*60*1000});
+  }catch(e){}
+}
+function dueSummary(){
+  const due = db.tasks.filter(t=>['overdue','due'].includes(status(t).key));
+  const soon = db.tasks.filter(t=>status(t).key==='soon');
+  return {due, soon};
+}
+async function checkReminders(force){
+  if(!db.settings.remind || !('Notification' in window) || Notification.permission!=='granted') return;
+  if(!force && db.settings.lastNotified===todayISO()) return;
+  const {due, soon} = dueSummary();
+  if(!due.length && !(force && soon.length)) { if(force) toast('Reminders on — nothing due right now'); return; }
+  const list = due.length ? due : soon;
+  const title = due.length ? `${due.length} home task${due.length>1?'s':''} due` : `${soon.length} task${soon.length>1?'s':''} due soon`;
+  const body = list.slice(0,4).map(t=>'• '+t.title+' ('+status(t).label+')').join('\n') + (list.length>4?`\n+${list.length-4} more`:'');
+  try{ const reg = await navigator.serviceWorker.ready; await reg.showNotification(title,{body, icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag:'hml-due'}); }
+  catch(e){ try{ new Notification(title,{body, icon:'icons/icon-192.png'}); }catch(_){} }
+  db.settings.lastNotified = todayISO(); save();
+}
+function exportICS(id){
+  const tasks = id ? [taskById(id)] : db.tasks;
+  if(!tasks.length) return toast('No tasks to export');
+  const e = s => String(s||'').replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
+  const stamp = new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const ev = tasks.map(t=>{ const it=itemById(t.itemId); const d=nextDue(t).replace(/-/g,'');
+    return ['BEGIN:VEVENT',`UID:${t.id}@jagalah`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${d}`,
+      `RRULE:FREQ=MONTHLY;INTERVAL=${t.every}`,`SUMMARY:🏠 ${e(t.title)}`,
+      `DESCRIPTION:${e([it?.name, it?.room, t.notes].filter(Boolean).join(' — '))}`,
+      'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${e(t.title)}`,'TRIGGER:PT9H','END:VALARM','END:VEVENT'].join('\r\n'); });
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jagalah//EN','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
+  download(id?`${taskById(id).title.replace(/[^\w]+/g,'-')}.ics`:`jagalah-schedule.ics`, ics, 'text/calendar');
+  toast('Calendar file downloaded — open it to add');
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ render(); checkReminders(); } });
+
+/* ================= Boot ================= */
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(()=>{ mirror(); if(db.settings.remind){ registerPeriodic(); setTimeout(()=>checkReminders(),1500); } }).catch(()=>{});
+</script>
+</body>
+</html>
