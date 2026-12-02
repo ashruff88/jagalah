@@ -1,7 +1,7 @@
 {
   "name": "Jagalah",
   "short_name": "Jagalah",
-  "description": "Your home's service book. Track home maintenance schedules, repairs and costs.",
+  "description": "Your home’s service book. Track home maintenance schedules, repairs and costs.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

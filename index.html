@@ -82,7 +82,7 @@
 <body>
 <header>
   <h1>Jagalah</h1>
-  <p id="headerSub">Your home's service book</p>
+  <p id="headerSub">Your home’s service book</p>
 </header>
 
 <main id="view"></main>
@@ -200,7 +200,7 @@ $('#fab').onclick = () => {
 };
 
 function render(){
-  $('#headerSub').textContent = db.settings.homeName || 'Your home's service book';
+  $('#headerSub').textContent = db.settings.homeName || 'Your home’s service book';
   $('#fab').style.display = tab==='more' ? 'none' : '';
   ({home:renderHome, tasks:renderTasks, items:renderItems, logs:renderLogs, more:renderMore})[tab]();
 }
