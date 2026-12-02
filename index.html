@@ -83,6 +83,47 @@
   .menu .icon{width:36px;height:36px}
   .detail dt{font-size:12px;color:var(--muted);margin-top:10px}
   .detail dd{margin:2px 0 0}
+  .stat.desk{display:none}
+  .cols > div > h2:first-child{margin-top:22px}
+  .pick{margin:0 0 8px;font-weight:500;color:var(--text);cursor:pointer;padding:11px 14px}
+  .pick input{width:20px;height:20px;flex:none}
+  .pick .pt .ic{color:var(--brand);width:18px;height:18px;margin-right:2px}
+  .iconbtn{border:0;background:none;color:var(--muted);padding:6px;border-radius:8px;cursor:pointer}
+  .iconbtn:hover{background:var(--brand-soft);color:var(--brand)}
+  .checkrow{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--text);margin-top:14px;cursor:pointer}
+  .checkrow input{width:18px;height:18px}
+  .sticky-actions{position:sticky;bottom:-18px;background:#fff;padding:12px 0 4px;margin-top:10px}
+  .sheet h2{margin-top:18px}
+  .nav-add{display:none}
+  @media (min-width: 900px){
+    header{height:76px;display:flex;align-items:center;padding:0 28px}
+    nav{top:76px;bottom:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:4px;border-top:0;border-right:1px solid var(--line);padding:18px 14px}
+    nav button{flex:none;flex-direction:row;gap:12px;font-size:14.5px;padding:11px 14px;border-radius:10px}
+    nav button svg{width:21px;height:21px}
+    nav button.active{background:var(--brand-soft)}
+    nav button:hover:not(.active){background:#F3EEEA}
+    nav .nav-add{display:block;order:-1;background:var(--brand);color:#fff;font-weight:600;justify-content:center;margin-bottom:14px;font-size:15px}
+    nav .nav-add:hover{background:#9C4522!important}
+    .fab{display:none!important}
+    main{margin:0 0 0 232px;max-width:1200px;padding:28px 40px 48px}
+    .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+    .stat{padding:18px;text-align:left}
+    .stat b{font-size:28px}
+    .stat.desk{display:block}
+    .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
+    .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:10px}
+    .list > .card{margin:0}
+    .list > .empty,.list > .month{grid-column:1/-1}
+    .card.item:hover{box-shadow:0 0 0 1px var(--brand-2),var(--shadow)}
+    .search{max-width:520px}
+    .actions{max-width:none}
+    #view > .actions{max-width:520px}
+    .backdrop{align-items:center}
+    .sheet{max-width:580px;border-radius:20px;max-height:86vh;padding:20px 26px 22px}
+    .sheet .grab{display:none}
+    .sticky-actions{bottom:-22px}
+    .toast{bottom:32px}
+  }
   .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2F4F4F;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.show{opacity:1}
   .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
@@ -107,6 +148,7 @@
   <button data-tab="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>Schedule</button>
   <button data-tab="items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Items</button>
   <button data-tab="logs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 11h8M8 15h8M8 7h5"/></svg>History</button>
+  <button class="nav-add" onclick="quickAdd()" aria-label="Add">+ Add</button>
   <button data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>More</button>
 </nav>
 
@@ -178,7 +220,7 @@ const PRESETS = [
 ];
 
 let db = load();
-function blank(){ return {items:[], tasks:[], logs:[], settings:{currency:'RM', dueSoonDays:14, homeName:''}}; }
+function blank(){ return {items:[], tasks:[], logs:[], templates:[], hiddenPresets:[], settings:{currency:'RM', dueSoonDays:14, homeName:''}}; }
 function load(){
   try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && d.items) return Object.assign(blank(), d, {settings:Object.assign(blank().settings, d.settings||{})}); }catch(e){}
   return blank();
@@ -228,10 +270,10 @@ function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('sh
 
 /* ================= Navigation ================= */
 let tab = 'home', itemFilter = 'All', itemQuery = '', logQuery = '';
-document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
+document.querySelectorAll('#nav button[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
 function go(t){
   tab = t;
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.tab===t));
+  document.querySelectorAll('#nav button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab===t));
   window.scrollTo(0,0); render();
 }
 $('#fab').onclick = () => {
@@ -264,6 +306,15 @@ function logRow(l){
       <div class="sub">${fmtDate(l.date)} · ${esc(l.type)}${it?.name?' · '+esc(it.name):''}${l.vendor?' · '+esc(l.vendor):''}</div></div>
     ${l.cost? `<div class="amount">${money(l.cost)}</div>`:''}</div>`;
 }
+const L = rows => `<div class="list">${rows.join('')}</div>`;
+function catBars(logs){
+  const byCat = {};
+  logs.forEach(l=>{ const c = itemById(l.itemId)?.category || taskById(l.taskId)?.category || l.category || 'Other'; byCat[c]=(byCat[c]||0)+Number(l.cost||0); });
+  const rows = Object.entries(byCat).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  const max = Math.max(1, ...rows.map(r=>r[1]));
+  return rows.map(([c,v])=>`<div style="margin:8px 0"><div class="row"><span class="grow stat-cat">${catIcon(c)} ${esc(c)}</span><span class="amount">${money(v)}</span></div>
+    <div style="height:6px;background:var(--brand-soft);border-radius:4px;margin-top:5px"><div style="height:6px;width:${v/max*100}%;background:var(--brand);border-radius:4px"></div></div></div>`).join('');
+}
 function sortedTasks(){ return [...db.tasks].sort((a,b)=> nextDue(a).localeCompare(nextDue(b))); }
 
 function renderHome(){
@@ -272,13 +323,14 @@ function renderHome(){
   const soon = tasks.filter(t=>status(t).key==='soon');
   const year = new Date().getFullYear();
   const spent = db.logs.filter(l=>l.date?.startsWith(year)).reduce((s,l)=>s+Number(l.cost||0),0);
-  const recent = [...db.logs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+  const recent = [...db.logs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
   const warranties = db.items.filter(i=>i.warrantyUntil && daysBetween(todayISO(),i.warrantyUntil)>=0 && daysBetween(todayISO(),i.warrantyUntil)<=60);
 
   let h = `<div class="stats">
     <div class="stat red"><b>${overdue.length}</b><span>Due now</span></div>
     <div class="stat amber"><b>${soon.length}</b><span>Due soon</span></div>
-    <div class="stat"><b style="font-size:16px;line-height:30px">${money(spent)}</b><span>Spent ${year}</span></div></div>`;
+    <div class="stat"><b style="font-size:16px;line-height:30px">${money(spent)}</b><span>Spent ${year}</span></div>
+    <div class="stat desk"><b>${db.items.length}</b><span>Items tracked</span></div></div>`;
 
   if(!db.items.length && !db.tasks.length && !db.logs.length){
     h += `<div class="card empty" style="margin-top:14px"><div class="big">${ic('home','ic xl')}</div>
@@ -287,15 +339,16 @@ function renderHome(){
       <p class="sub" style="margin-top:14px">or tap + to add your own</p></div>`;
     $('#view').innerHTML = h; return;
   }
-  h += `<h2>Needs attention</h2>`;
   const attention = [...overdue, ...soon];
-  h += attention.length ? attention.map(taskRow).join('') : `<div class="card empty">${ic('check','ic ok')} All caught up — nothing due in the next ${db.settings.dueSoonDays} days.</div>`;
-  if(warranties.length){
-    h += `<h2>Warranty ending</h2>` + warranties.map(i=>`<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div><div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">Ends ${fmtDate(i.warrantyUntil)}</div></div>${warrantyPill(i)}</div>`).join('');
-  }
-  const upcoming = tasks.filter(t=>status(t).key==='ok').slice(0,3);
-  if(upcoming.length) h += `<h2>Coming up</h2>` + upcoming.map(taskRow).join('');
-  h += `<h2>Recent work</h2>` + (recent.length ? recent.map(logRow).join('') : `<div class="card empty">No work logged yet.</div>`);
+  let left = `<h2>Needs attention</h2>` + (attention.length ? L(attention.map(taskRow)) : `<div class="card empty">${ic('check','ic ok')} All caught up — nothing due in the next ${db.settings.dueSoonDays} days.</div>`);
+  const upcoming = tasks.filter(t=>status(t).key==='ok').slice(0,5);
+  if(upcoming.length) left += `<h2>Coming up</h2>` + L(upcoming.map(taskRow));
+  let right = '';
+  if(warranties.length) right += `<h2>Warranty ending</h2>` + L(warranties.map(i=>`<div class="card item row" onclick="itemDetail('${i.id}')"><div class="icon">${catIcon(i.category)}</div><div class="grow"><div class="title">${esc(i.name)}</div><div class="sub">Ends ${fmtDate(i.warrantyUntil)}</div></div>${warrantyPill(i)}</div>`));
+  right += `<h2>Recent work</h2>` + (recent.length ? L(recent.map(logRow)) : `<div class="card empty">No work logged yet.</div>`);
+  const yearLogs = db.logs.filter(l=>l.date?.startsWith(year));
+  if(yearLogs.some(l=>Number(l.cost)>0)) right += `<h2>${year} by category</h2><div class="card">${catBars(yearLogs)}</div>`;
+  h += `<div class="cols"><div>${left}</div><div>${right}</div></div>`;
   $('#view').innerHTML = h;
 }
 
@@ -309,10 +362,10 @@ function renderTasks(){
   const groups = {overdue:[], soon:[], ok:[]};
   tasks.forEach(t=>{ const k=status(t).key; (k==='due'?groups.overdue:groups[k]).push(t); });
   let h='';
-  if(groups.overdue.length) h += `<h2>Due now</h2>` + groups.overdue.map(taskRow).join('');
-  if(groups.soon.length) h += `<h2>Due soon</h2>` + groups.soon.map(taskRow).join('');
-  if(groups.ok.length) h += `<h2>Later</h2>` + groups.ok.map(taskRow).join('');
-  h += `<button class="btn ghost block" style="margin-top:12px" onclick="presetPicker()">+ Add from common tasks</button>`;
+  if(groups.overdue.length) h += `<h2>Due now</h2>` + L(groups.overdue.map(taskRow));
+  if(groups.soon.length) h += `<h2>Due soon</h2>` + L(groups.soon.map(taskRow));
+  if(groups.ok.length) h += `<h2>Later</h2>` + L(groups.ok.map(taskRow));
+  h += `<div class="actions"><button class="btn ghost" onclick="presetPicker()">+ Add from common tasks</button><button class="btn ghost" onclick="taskForm()">+ New task</button></div>`;
   $('#view').innerHTML = h;
 }
 
@@ -324,7 +377,7 @@ function renderItems(){
     .sort((a,b)=>a.name.localeCompare(b.name));
   let h = `<input class="search" placeholder="Search items, rooms, brands…" value="${esc(itemQuery)}" oninput="itemQuery=this.value;renderItemsList()">`;
   if(cats.length>2) h += `<div class="chips">${cats.map(c=>`<button class="chip ${c===itemFilter?'on':''}" onclick="itemFilter='${esc(c)}';renderItems()">${c==='All'?'All':catIcon(c)+' '+esc(c)}</button>`).join('')}</div>`;
-  h += `<div id="itemsList"></div>`;
+  h += `<div id="itemsList" class="list"></div>`;
   $('#view').innerHTML = h; renderItemsList();
 }
 function renderItemsList(){
@@ -341,7 +394,7 @@ function renderItemsList(){
 }
 
 function renderLogs(){
-  let h = `<input class="search" placeholder="Search history…" value="${esc(logQuery)}" oninput="logQuery=this.value;renderLogList()"><div id="logList"></div>`;
+  let h = `<input class="search" placeholder="Search history…" value="${esc(logQuery)}" oninput="logQuery=this.value;renderLogList()"><div id="logList" class="list"></div>`;
   $('#view').innerHTML = h; renderLogList();
 }
 function renderLogList(){
@@ -380,6 +433,7 @@ function renderMore(){
     <h2>Reminders</h2>
     <div class="card menu">
       <button onclick="toggleReminders()"><span class="icon">${ic('bell')}</span><span class="grow">Phone notifications: <b>${remindState()}</b><div class="sub">Alerts you when tasks are due or overdue. Works best after installing the app to your home screen.</div></span></button>
+      <button onclick="presetPicker()"><span class="icon">${ic('sparkle')}</span><span class="grow">Common tasks<div class="sub">Create, edit or hide the quick-start templates</div></span></button>
       <button onclick="exportICS()"><span class="icon">${ic('calendar')}</span><span class="grow">Add all tasks to calendar<div class="sub">Downloads a file for Google Calendar with a 9am reminder on each due date</div></span></button>
     </div>
     <h2>Your data</h2>
@@ -467,12 +521,15 @@ function taskForm(id, itemId){
     <div><label>First due (if never done)</label><input id="fStart" type="date" value="${esc(t.startDate)}"></div></div>
     <div class="hint">Next due is calculated from "last done". Leave it blank if you don't know.</div>
     <label>Notes</label><textarea id="fNotes" placeholder="What to check, parts needed, who to call…">${esc(t.notes)}</textarea>
+    ${id?'':`<label class="checkrow"><input type="checkbox" id="fTpl"> Also save as a common task I can reuse</label>`}
     <div class="actions">${id?`<button class="btn danger" onclick="deleteTask('${id}')">Delete</button>`:''}<button class="btn" onclick="saveTask('${id||''}')">Save</button></div>`);
 }
 function saveTask(id){
   const data = {title:val('fTitle'), itemId:val('fItem'), category:val('fCat'), every:Math.max(1,Number(val('fEvery'))||1), lastDone:val('fLast'), startDate:val('fStart')||todayISO(), notes:val('fNotes')};
   if(!data.title) return toast('Please enter a task name');
   if(id) Object.assign(taskById(id), data); else db.tasks.push({id:uid(), ...data});
+  if($('#fTpl')?.checked && !db.templates.some(x=>x.title.toLowerCase()===data.title.toLowerCase()))
+    db.templates.push({id:uid(), title:data.title, category:(itemById(data.itemId)?.category||data.category), every:data.every, notes:data.notes});
   save(); closeSheet(); render(); toast('Task saved');
 }
 function deleteTask(id){
@@ -538,19 +595,65 @@ function logDetail(id){
     <div class="actions"><button class="btn ghost" onclick="logForm('${id}')">Edit</button><button class="btn ghost" onclick="logForm(null,{title:${esc(JSON.stringify(l.title))},itemId:'${l.itemId||''}',taskId:'${l.taskId||''}',type:'${esc(l.type)}',vendor:${esc(JSON.stringify(l.vendor||''))},cost:'${esc(l.cost||'')}'})">Duplicate</button></div>`);
 }
 
+let pickerList = [];
 function presetPicker(){
-  const existing = new Set(db.tasks.map(t=>t.title));
-  openSheet(`<h3>Common maintenance tasks</h3><p class="sub" style="margin-top:-8px">Tick what applies to your home. You can edit intervals and link them to items later.</p>
-    ${PRESETS.map((p,i)=>`<label class="card row" style="margin:0 0 8px;font-weight:500;color:var(--text);cursor:pointer;padding:11px 14px">
-      <input type="checkbox" value="${i}" ${existing.has(p[0])?'disabled checked':''} style="width:20px;height:20px;flex:none">
-      <span class="grow">${catIcon(p[1])} ${esc(p[0])}<div class="sub">${intervalText(p[2])}${existing.has(p[0])?' · already added':''}</div></span></label>`).join('')}
-    <div class="actions"><button class="btn" onclick="addPresets()">Add selected</button></div>`);
+  const existing = new Set(db.tasks.map(t=>t.title.toLowerCase()));
+  const hidden = new Set(db.hiddenPresets);
+  pickerList = [
+    ...db.templates.map(t=>({...t, custom:true})),
+    ...PRESETS.map(([title,category,every],i)=>({title,category,every,builtin:i})).filter(p=>!hidden.has(p.title))
+  ];
+  const row = (p,i) => { const done = existing.has(p.title.toLowerCase());
+    return `<label class="card row pick">
+      <input type="checkbox" value="${i}" ${done?'disabled checked':''}>
+      <span class="grow"><span class="pt">${catIcon(p.category)} ${esc(p.title)}</span><div class="sub">${intervalText(p.every)}${done?' · already added':''}</div></span>
+      <button type="button" class="iconbtn" aria-label="Edit template" onclick="event.preventDefault();templateForm(${p.custom?`'${p.id}'`:`null,${p.builtin}`})">${ic('pencil')}</button></label>`; };
+  const mine = pickerList.map((p,i)=>[p,i]).filter(([p])=>p.custom), std = pickerList.map((p,i)=>[p,i]).filter(([p])=>!p.custom);
+  openSheet(`<h3>Common maintenance tasks</h3><p class="sub" style="margin-top:-8px">Tick what applies to your home, or create your own template to reuse.</p>
+    <button class="btn ghost block" onclick="templateForm()">+ Create your own common task</button>
+    ${mine.length?`<h2>Your templates</h2>${mine.map(([p,i])=>row(p,i)).join('')}`:''}
+    <h2>Suggested</h2>${std.map(([p,i])=>row(p,i)).join('')}
+    ${db.hiddenPresets.length?`<button class="btn ghost small" style="margin-top:4px" onclick="db.hiddenPresets=[];save();presetPicker();toast('Hidden suggestions restored')">Show ${db.hiddenPresets.length} hidden suggestion(s)</button>`:''}
+    <div class="actions sticky-actions"><button class="btn" onclick="addPresets()">Add selected</button></div>`);
 }
 function addPresets(){
-  const picked = [...document.querySelectorAll('#sheet input[type=checkbox]:checked:not(:disabled)')].map(c=>PRESETS[c.value]);
+  const picked = [...document.querySelectorAll('#sheet input[type=checkbox]:checked:not(:disabled)')].map(c=>pickerList[c.value]);
   if(!picked.length) return toast('Nothing selected');
-  picked.forEach(([title,category,every])=>db.tasks.push({id:uid(), title, category, every, itemId:'', lastDone:'', startDate:todayISO(), notes:''}));
+  picked.forEach(({title,category,every,notes})=>db.tasks.push({id:uid(), title, category, every, itemId:'', lastDone:'', startDate:todayISO(), notes:notes||''}));
   save(); closeSheet(); go('tasks'); toast(`${picked.length} task(s) added — set "last done" for accurate due dates`);
+}
+function templateForm(id, builtin){
+  const t = id ? db.templates.find(x=>x.id===id)
+    : builtin!=null ? {title:PRESETS[builtin][0], category:PRESETS[builtin][1], every:PRESETS[builtin][2]}
+    : {category:'Other', every:6};
+  const heading = id ? 'Edit your template' : builtin!=null ? 'Edit suggestion' : 'New common task';
+  openSheet(`<h3>${heading}</h3>
+    ${builtin!=null?'<p class="sub" style="margin-top:-8px">Saving makes this your own template and replaces the suggestion.</p>':''}
+    <label>Task name *</label><input id="tTitle" value="${esc(t.title)}" placeholder="e.g. Service water pump">
+    <label>Category</label><select id="tCat">${catOptions(t.category)}</select>
+    <label>Repeat every (months)</label><input id="tEvery" type="number" min="1" value="${t.every}">
+    <div class="preset">${[1,3,6,12,24].map(m=>`<button type="button" class="chip" onclick="$('#tEvery').value=${m}">${intervalText(m)}</button>`).join('')}</div>
+    <label>Default notes</label><textarea id="tNotes" placeholder="Checklist, parts, who to call…">${esc(t.notes)}</textarea>
+    <div class="actions">
+      <button class="btn ghost" onclick="presetPicker()">Back</button>
+      ${id?`<button class="btn danger" onclick="deleteTemplate('${id}')">Delete</button>`:''}
+      ${builtin!=null?`<button class="btn danger" onclick="hidePreset(${builtin})">Hide</button>`:''}
+      <button class="btn" onclick="saveTemplate('${id||''}',${builtin!=null?builtin:'null'})">Save</button></div>`);
+}
+function saveTemplate(id, builtin){
+  const data = {title:val('tTitle'), category:val('tCat'), every:Math.max(1,Number(val('tEvery'))||1), notes:val('tNotes')};
+  if(!data.title) return toast('Enter a task name');
+  if(id) Object.assign(db.templates.find(x=>x.id===id), data);
+  else db.templates.push({id:uid(), ...data});
+  if(builtin!=null && !db.hiddenPresets.includes(PRESETS[builtin][0])) db.hiddenPresets.push(PRESETS[builtin][0]);
+  save(); presetPicker(); toast('Template saved');
+}
+function deleteTemplate(id){
+  if(!confirm('Delete this template? Tasks already created from it stay.')) return;
+  db.templates = db.templates.filter(x=>x.id!==id); save(); presetPicker(); toast('Template deleted');
+}
+function hidePreset(i){
+  db.hiddenPresets.push(PRESETS[i][0]); save(); presetPicker(); toast('Suggestion hidden');
 }
 
 /* ================= Settings & data ================= */
